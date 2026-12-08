@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://berkehanbudak1-byte.github.io/sihirli-makine/sitemap.xml
+Sitemap: https://deswear.github.io/sihirli-makine/sitemap.xml
