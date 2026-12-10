@@ -1,7 +1,8 @@
 // Sihirli Makine: çevrimdışı servis çalışanı.
 // Strateji: sayfa (HTML) için önce ağ (güncelleme hemen gelir), ağ yoksa önbellek; diğer dosyalar önbellek öncelikli + arka planda yenileme. Ağ yoksa oyun yine açılır.
-// Sürüm değişince eski önbellek silinir. Hiçbir kullanıcı verisi saklanmaz ya da gönderilmez.
-const SURUM = 'sihirli-makine-v3';
+// Sürüm değişince yalnızca bu uygulamanın eski önbelleği silinir. Hiçbir kullanıcı verisi saklanmaz ya da gönderilmez.
+const SURUM = 'sihirli-makine-v4';
+const ON_EK = 'sihirli-makine-';
 const DOSYALAR = [
   './',
   './index.html',
@@ -29,7 +30,9 @@ self.addEventListener('activate', (olay) => {
   olay.waitUntil(
     caches.keys()
       .then((anahtarlar) => Promise.all(
-        anahtarlar.filter((a) => a !== SURUM).map((a) => caches.delete(a))
+        anahtarlar
+          .filter((a) => a.startsWith(ON_EK) && a !== SURUM)
+          .map((a) => caches.delete(a))
       ))
       .then(() => self.clients.claim())
   );
@@ -42,16 +45,29 @@ self.addEventListener('fetch', (olay) => {
   if (adres.origin !== self.location.origin) return; // yalnızca kendi dosyalarımız
 
   if (istek.mode === 'navigate') {
+    const kok = new URL('./', self.location.href).pathname;
+    const idx = new URL('./index.html', self.location.href).pathname;
+    const oyunSayfasi = adres.pathname === kok || adres.pathname === idx;
+
     olay.respondWith(
       fetch(istek)
         .then((yanit) => {
           if (yanit && yanit.ok && yanit.type === 'basic') {
-            const kopya = yanit.clone();
-            caches.open(SURUM).then((onbellek) => onbellek.put('./index.html', kopya));
+            if (oyunSayfasi) {
+              const kopyaKok = yanit.clone();
+              const kopyaIdx = yanit.clone();
+              caches.open(SURUM).then((onbellek) => Promise.all([
+                onbellek.put('./', kopyaKok),
+                onbellek.put('./index.html', kopyaIdx)
+              ]));
+            } else {
+              const kopya = yanit.clone();
+              caches.open(SURUM).then((onbellek) => onbellek.put(istek, kopya));
+            }
           }
           return yanit;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(oyunSayfasi ? './index.html' : istek))
     );
     return;
   }
@@ -69,11 +85,7 @@ self.addEventListener('fetch', (olay) => {
         .catch(() => null);
 
       if (onbellekte) { olay.waitUntil(agdan); return onbellekte; }
-      return agdan.then((yanit) => {
-        if (yanit) return yanit;
-        if (istek.mode === 'navigate') return caches.match('./index.html');
-        return Response.error();
-      });
+      return agdan.then((yanit) => yanit || Response.error());
     })
   );
 });

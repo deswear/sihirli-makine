@@ -104,7 +104,8 @@ fontFiles.forEach(function (file) {
   assert(html.indexOf(file) !== -1, 'page does not use ' + file);
 });
 const worker = read('sw.js');
-assert(worker.indexOf('sihirli-makine-v3') !== -1, 'service worker cache version was not bumped');
+assert(worker.indexOf('sihirli-makine-v4') !== -1, 'service worker cache version was not bumped');
+assert(worker.indexOf('startsWith(ON_EK)') !== -1, 'service worker must scope cache cleanup to its own prefix');
 fontFiles.forEach(function (file) {
   assert(worker.indexOf(file) !== -1, 'service worker does not cache ' + file);
 });
