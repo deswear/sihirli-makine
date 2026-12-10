@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; manifest-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; media-src 'none'; style-src 'self' 'sha256-vVLaTrxyfaE4RWeplCtnNp4q5jEzVyvZoEAA5QuSoII='; script-src 'self' 'sha256-guFhxz9BT/diUCHIp7dwVXEmPnhM3POtJzjvu9IAts0=' 'sha256-0fC4yDBXRcEiADEIKE9sEstp0mkjs4fPXflahTtaGDg='">
 <meta name="theme-color" content="#7c3aed">
 <title>Sihirli Makine — Çocuklar İçin Ücretsiz Matematik ve Örüntü Oyunu</title>
 <meta name="description" content="Mia ile sayıların sırrını bul! 7–12 yaş için ücretsiz, reklamsız ve çevrimdışı çalışan örüntü bulmaca oyunu: 16 seviye, Günün Makinesi ve kendi makineni yap.">
@@ -15,6 +17,7 @@
 <meta property="og:description" content="Makineye sayı koy, ne olduğunu gözle, kuralı bul, sandığı aç! Ücretsiz, reklamsız ve veri toplamayan çocuk oyunu.">
 <meta property="og:url" content="https://deswear.github.io/sihirli-makine/">
 <meta property="og:image" content="https://deswear.github.io/sihirli-makine/og.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Robot Mia ve renkli sayı kutuları: Sihirli Makine oyunu">
@@ -91,29 +94,39 @@
 <meta name="apple-mobile-web-app-title" content="Sihirli Makine">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
+@font-face{font-family:Fredoka;font-style:normal;font-weight:600;font-display:swap;src:url("fonts/fredoka-latin-ext-600-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fredoka;font-style:normal;font-weight:600;font-display:swap;src:url("fonts/fredoka-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Fredoka;font-style:normal;font-weight:700;font-display:swap;src:url("fonts/fredoka-latin-ext-700-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fredoka;font-style:normal;font-weight:700;font-display:swap;src:url("fonts/fredoka-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--c1:#38bdf8;--c2:#6366f1;--ink:#1e1b4b;--card:#ffffffee;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
-body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);
+button,input{font-family:inherit}
+button{touch-action:manipulation}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:disabled:active{transform:none}
+button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+body{font-family:Fredoka,"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:600;color:var(--ink);
  background:linear-gradient(160deg,var(--c1),var(--c2));background-attachment:fixed;
- padding:12px 12px 40px;transition:background .5s;overflow-x:hidden}
+ padding:calc(12px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+ transition:background .5s;overflow-x:hidden;overflow-x:clip}
 .wrap{max-width:520px;margin:0 auto}
 header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .mascot{font-size:44px;animation:bob 2.2s ease-in-out infinite}
 h1{margin:0;font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-height:1.1}
 .sub{color:#fff;opacity:.95;font-size:14px}
 .top-r{margin-left:auto;display:flex;gap:6px;align-items:center}
-.pill{background:#fff;border-radius:999px;padding:8px 12px;font-weight:800;font-size:16px;box-shadow:0 3px 0 rgba(0,0,0,.15);white-space:nowrap}
+.pill{background:#fff;border-radius:999px;padding:8px 12px;font-weight:700;font-size:16px;box-shadow:0 3px 0 rgba(0,0,0,.15);white-space:nowrap}
 .snd{background:#fff;border:0;border-radius:999px;width:46px;height:46px;font-size:22px;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
 .tabs{display:flex;gap:8px;margin-bottom:10px}
-.tab{flex:1;min-height:50px;border:0;border-radius:16px;background:#ffffffaa;font-weight:800;font-size:14px;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.tab{flex:1;min-height:50px;border:0;border-radius:16px;background:#ffffffaa;font-weight:700;font-size:14px;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:4px 6px}
 .tab.on{background:#fff;outline:3px solid var(--c2)}
 #seviyeAlani{display:block}
 .packs{display:flex;gap:6px;margin-bottom:8px}
-.pk{flex:1;min-height:44px;border:0;border-radius:14px;background:#ffffff88;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer}
+.pk{flex:1;min-height:44px;border:0;border-radius:14px;background:#ffffff88;font-weight:700;font-size:13px;color:var(--ink);cursor:pointer}
 .pk.on{background:#fff;outline:3px solid var(--c2)}
 .levels{display:flex;gap:8px;margin-bottom:12px}
-.lv{flex:1;min-height:62px;border:0;border-radius:18px;font-weight:800;font-size:18px;color:#fff;cursor:pointer;
+.lv{flex:1;min-height:62px;border:0;border-radius:18px;font-weight:700;font-size:18px;color:#fff;cursor:pointer;
  box-shadow:0 4px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .1s}
 .lv small{font-size:11px;font-weight:700;opacity:.95}
 .lv:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
@@ -129,15 +142,15 @@ h1{margin:0;font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-h
 .slots{display:flex;gap:8px;justify-content:center;margin:10px 0;min-height:72px;padding:4px;border-radius:20px;border:3px solid transparent}
 .slots.active{border-color:var(--c2);background:#f5f3ff}
 .slot,.tile{width:60px;height:72px;border-radius:18px;display:flex;align-items:center;justify-content:center;
- font-size:34px;font-weight:900;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+ font-size:34px;font-weight:700;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
 .slot{background:#e5e7eb;color:#9ca3af;border:3px dashed #cbd5e1;box-shadow:none}
 .tile.ok{outline:4px solid #22c55e}.tile.bad{outline:4px solid #ef4444;animation:shake .4s}
 .pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
-.key{min-height:60px;border:0;border-radius:16px;font-size:28px;font-weight:900;color:#fff;cursor:pointer;
+.key{min-height:60px;border:0;border-radius:16px;font-size:28px;font-weight:700;color:#fff;cursor:pointer;
  box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .08s}
 .key:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
 .row{display:flex;gap:10px}
-.big{flex:1;min-height:60px;border:0;border-radius:18px;font-size:19px;font-weight:900;color:#fff;cursor:pointer;
+.big{flex:1;min-height:60px;border:0;border-radius:18px;font-size:19px;font-weight:700;color:#fff;cursor:pointer;
  box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .08s}
 .big:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
 .run{background:linear-gradient(#f97316,#ea580c)}.del{background:linear-gradient(#94a3b8,#64748b)}
@@ -148,12 +161,12 @@ h1{margin:0;font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-h
 .lrow .tile{width:40px;height:48px;font-size:22px;border-radius:12px}
 .arrow{font-size:24px}
 .label{font-size:15px;margin:2px 0}
-.msg{min-height:26px;font-size:17px;font-weight:800;text-align:center;margin:6px 0}
+.msg{min-height:26px;font-size:17px;font-weight:700;text-align:center;margin:6px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip{min-height:44px;padding:0 12px;border:0;border-radius:14px;background:#e0e7ff;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink)}
+.chip{min-height:44px;padding:0 12px;border:0;border-radius:14px;background:#e0e7ff;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
 .chip.on{background:var(--c2);color:#fff}
 .linkbox{width:100%;min-height:48px;border-radius:12px;border:2px solid #c7d2fe;padding:8px;font-size:13px;word-break:break-all;background:#fff}
-.banner{background:#fef3c7;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-weight:800;text-align:center}
+.banner{background:#fef3c7;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-weight:700;text-align:center}
 .hide{display:none!important}
 .sw{position:relative}
 .kbin{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;font-size:16px;cursor:pointer;z-index:2;caret-color:transparent;background:transparent}
@@ -164,7 +177,7 @@ h1{margin:0;font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-h
 .cardpre{white-space:pre-wrap;background:#f5f3ff;border-radius:16px;padding:12px;font-size:17px;line-height:1.4;text-align:left;margin:10px 0;word-break:break-word}
 .par{font-size:14px;line-height:1.45}.par ul{margin:4px 0 8px;padding-left:20px}.par p{margin:6px 0}
 .kbd{display:none;font-size:12px;opacity:.8;text-align:center;margin-top:4px}
-details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
+details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 .confetti{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:fall 2.2s linear forwards;z-index:50}
 .d0{background:#ef4444}.d1{background:#f97316}.d2{background:#eab308;color:#422006}.d3{background:#22c55e}.d4{background:#14b8a6}
 .d5{background:#0ea5e9}.d6{background:#6366f1}.d7{background:#a855f7}.d8{background:#ec4899}.d9{background:#78716c}
@@ -187,7 +200,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
 .fcard{background:#fff;border-radius:28px;padding:22px;max-width:420px;width:100%;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25)}
 .fcard h2{margin:8px 0;font-size:24px}
 .rozetler{display:flex;gap:10px;justify-content:center;margin:14px 0}
-.rozet{flex:1;border-radius:18px;padding:10px 4px;font-weight:800;font-size:13px;background:#f3f4f6;color:#9ca3af;filter:grayscale(1)}
+.rozet{flex:1;border-radius:18px;padding:10px 4px;font-weight:700;font-size:13px;background:#f3f4f6;color:#9ca3af;filter:grayscale(1)}
 .rozet.var{background:linear-gradient(#fde68a,#f59e0b);color:#422006;filter:none;animation:pulse 1.4s ease-in-out infinite}
 .rozet b{display:block;font-size:34px}
 #seo{max-width:760px;margin:6px auto 0;background:var(--card);border-radius:24px;padding:18px 20px;line-height:1.55;font-size:16px;box-shadow:0 6px 0 rgba(0,0,0,.14)}
@@ -202,12 +215,53 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
 @keyframes pulse{50%{transform:scale(1.04)}}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@keyframes pop{from{transform:scale(.55);opacity:.4}to{transform:none;opacity:1}}
+@keyframes belirme{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes zafer{40%{transform:scale(1.03)}100%{transform:none}}
+@keyframes yukari{0%{transform:translateX(-120%)}100%{transform:translateX(280%)}}
+.tile.yeni{animation:pop .16s ease-out}
+.salla{animation:shake .42s ease}
+.zafer{animation:zafer .45s ease}
+.ust8{margin-top:8px}.ust10{margin-top:10px}.ust14{margin-top:14px}
+.not13{font-size:13px}
+.kutlama{font-size:56px;line-height:1}
+.yildizToplam{font-size:20px;font-weight:700}
+.paySistem{width:100%;margin-bottom:8px;flex:none}
+.wa{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.kapatTam{width:100%;margin-top:8px;min-height:48px;font-size:15px}
+#sifirla{margin-top:8px;min-height:48px;font-size:15px}
+.yukleniyor{height:8px;border-radius:99px;background:#e0e7ff;overflow:hidden;margin:8px 0 12px}
+.yukleniyor span{display:block;height:100%;width:42%;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2));animation:yukari 1s ease-in-out infinite}
+.giris-kart{animation:belirme .4s ease both}
+.giris-pit{width:128px;height:128px;margin:0 auto 2px;animation:bob 2.2s ease-in-out infinite;filter:drop-shadow(0 8px 0 rgba(99,102,241,.22))}
+.giris-kart h2{font-size:32px;margin:2px 0 4px}
+.giris-alt{margin:0;font-size:17px;line-height:1.35}
+.giris-ozet{min-height:24px;margin:8px 0 0;font-weight:700}
+#girisEkrani{transition:opacity .25s ease}
+#girisEkrani.kapanir{opacity:0}
+#girisEkrani .big,#duraklat .big{width:100%;flex:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (hover:hover) and (pointer:fine){.kbd{display:block}}
+@media (hover:hover) and (pointer:fine){
+ .kbd{display:block}
+ .big:hover,.key:hover,.tab:hover,.pk:hover,.chip:hover,.snd:hover,.lv:not(.locked):hover{filter:brightness(1.06);transform:translateY(-2px)}
+ .big:active,.key:active,.tab:active,.pk:active,.chip:active,.lv:active,.snd:active{transform:translateY(3px);filter:brightness(.98)}
+}
+@media (max-width:899px){
+ header{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:6px;align-items:center}
+ .mascot{grid-row:1;grid-column:1}
+ header>div:nth-child(2){grid-row:1;grid-column:2;min-width:0}
+ .top-r{grid-row:2;grid-column:1 / -1;margin-left:0;justify-content:flex-end}
+ h1{font-size:22px}
+ .sub{font-size:13px}
+ #kSag{display:flex;flex-direction:column}
+ #yapAlani{order:1}
+ #kPad{order:2}
+ #kSandik{order:3}
+}
 
 /* Masaüstü: tek ekran, iki sütun */
 @media (min-width:900px) and (min-height:560px){
- body{padding:8px 18px 0}
+ body{padding:calc(8px + env(safe-area-inset-top, 0px)) calc(18px + env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) calc(18px + env(safe-area-inset-left, 0px))}
  .wrap{max-width:1100px;height:calc(100vh - 8px);display:flex;flex-direction:column}
  #seo{margin-bottom:28px}
  header{margin-bottom:6px;flex:0 0 auto}
@@ -250,7 +304,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
  <header>
   <div class="mascot" aria-hidden="true">🤖</div>
   <div><h1>Sihirli Makine</h1><div class="sub">Mia ile sayıların sırrını bul!</div></div>
-  <div class="top-r"><div class="pill" id="seri" title="Günlük seri">🔥 0</div><div class="pill" id="toplam">⭐ 0</div><button class="snd" id="ses" aria-label="Ses aç kapat">🔊</button></div>
+  <div class="top-r"><div class="pill" id="seri" title="Günlük seri">🔥 0</div><div class="pill" id="toplam">⭐ 0</div><button class="snd" id="durak" type="button" aria-label="Duraklat">⏸️</button><button class="snd" id="ses" type="button" aria-label="Ses aç kapat" aria-pressed="true">🔊</button></div>
  </header>
  <div class="tabs" id="modlar">
   <button class="tab on" data-mod="seviye">🎮 Seviyeler</button>
@@ -312,18 +366,18 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     <div class="label">3) Sandığın gizli sayılarını yaz:</div>
     <div class="sw"><div class="slots active" id="yapSlots"></div><input class="kbin" id="kbYap" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Gizli sayıları yaz" value=" "></div><button class="chip kbbtn" type="button" data-kb="yap">⌨️ Sayı Klavyesini Aç</button>
     <div class="row"><button class="big del" id="yapSil">⌫ Sil</button><button class="big open" id="yapUret">🔗 Bağlantı Yap</button></div>
-    <div id="yapSonuc" class="hide" style="margin-top:10px">
+    <div id="yapSonuc" class="hide ust10">
      <div class="label">Bu bağlantıyı arkadaşlarına, ailene veya sınıfa gönder:</div>
      <div class="linkbox" id="yapLink"></div>
-     <div class="row" style="margin-top:8px"><button class="big run" id="yapKopyala">📋 Kopyala</button><button class="big open" id="yapDene">▶ Dene</button></div>
+     <div class="row ust8"><button class="big run" id="yapKopyala">📋 Kopyala</button><button class="big open" id="yapDene">▶ Dene</button></div>
     </div>
     <div class="msg" id="yMsg"></div>
    </div>
    <div class="card" id="kPad">
     <h2>🔢 Sayılar</h2>
     <div class="pad" id="pad"></div>
-    <div class="label" style="font-size:13px">Kutuya dokunursan telefonun sayı klavyesi açılır; ya da aşağıdaki düğmelere bas.</div>
-    <div class="kbd">⌨️ Klavye: 0–9 yaz · Backspace sil · Enter çalıştır / aç · Tab kutu değiştir</div>
+    <div class="label not13">Kutuya dokunursan telefonun sayı klavyesi açılır; ya da aşağıdaki düğmelere bas.</div>
+    <div class="kbd">⌨️ Klavye: 0–9 yaz · Backspace sil · Enter çalıştır / aç · Tab kutu değiştir · Esc duraklat</div>
    </div>
   </div>
  </div>
@@ -338,7 +392,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     <p><b>Gizlilik:</b> Oyun çevrimdışı çalışır; reklam, çerez, hesap ya da kişisel veri yoktur. Yıldızlar ve seri yalnızca bu cihazda saklanır. Paylaşım kartı kişisel bilgi içermez; "Kendi Makineni Yap" bağlantısı yalnızca kuralı ve sandık sayılarını taşır.</p>
    </div>
   </details>
-  <button class="big del" id="sifirla" style="margin-top:8px;min-height:48px;font-size:15px">Kayıtları sıfırla</button>
+  <button class="big del" id="sifirla" type="button">Kayıtları sıfırla</button>
  </div>
 </div>
 <section id="seo" aria-label="Oyun hakkında">
@@ -359,29 +413,59 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
  </ul>
  <p>Sihirli Makine ücretsizdir, reklam içermez, hesap istemez ve kişisel veri toplamaz. İnternet olmadan da oynanır.</p>
 </section>
-<div id="final" class="overlay hide" role="dialog" aria-label="Tebrikler">
+<div id="final" class="overlay hide" role="dialog" aria-modal="true" aria-label="Tebrikler">
  <div class="fcard">
-  <div style="font-size:56px">🎉🤖🎉</div>
+  <div class="kutlama">🎉🤖🎉</div>
   <h2>Tebrikler, Usta Kaşif!</h2>
   <div id="fMetin">Bütün makineleri çözdün!</div>
   <div class="rozetler" id="rozetler"></div>
-  <div id="fYildiz" style="font-size:20px;font-weight:800"></div>
-  <div class="row" style="margin-top:14px"><button class="big open" id="fBastan">🔁 Baştan oyna</button><button class="big pay" id="fPaylas">📤 Paylaş</button><button class="big del" id="fKapat">Kapat</button></div>
+  <div id="fYildiz" class="yildizToplam"></div>
+  <div class="row ust14"><button class="big open" id="fBastan">🔁 Baştan oyna</button><button class="big pay" id="fPaylas">📤 Paylaş</button><button class="big del" id="fKapat">Kapat</button></div>
  </div>
 </div>
-<div id="paylas" class="overlay hide" role="dialog" aria-label="Sonucu paylaş">
+<div id="paylas" class="overlay hide" role="dialog" aria-modal="true" aria-label="Sonucu paylaş">
  <div class="fcard">
   <h2>📤 Sonuç kartın</h2>
   <div class="label">Kartta kişisel bilgi yok; yalnızca sonucun ve oyun bağlantısı var.</div>
   <div class="cardpre" id="pMetin"></div>
   <div class="msg" id="pMsg"></div>
-  <button class="big pay" id="pSistem" style="width:100%;margin-bottom:8px;flex:none" hidden>📲 Paylaş Menüsünü Aç</button>
-  <div class="row"><button class="big run" id="pKopyala">📋 Sonucu Kopyala</button><a class="big open" id="pWa" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center">💬 WhatsApp'ta Paylaş</a></div>
-  <button class="big del" id="pKapat" style="width:100%;margin-top:8px;min-height:48px;font-size:15px">Kapat</button>
+  <button class="big pay paySistem" id="pSistem" type="button" hidden>📲 Paylaş Menüsünü Aç</button>
+  <div class="row"><button class="big run" id="pKopyala">📋 Sonucu Kopyala</button><a class="big open wa" id="pWa" target="_blank" rel="noopener noreferrer">💬 WhatsApp'ta Paylaş</a></div>
+  <button class="big del kapatTam" id="pKapat" type="button">Kapat</button>
  </div>
 </div>
-<script>
-(function () {
+<div id="duraklat" class="overlay hide" role="dialog" aria-modal="true" aria-label="Duraklatıldı">
+ <div class="fcard">
+  <div class="kutlama" aria-hidden="true">⏸️</div>
+  <h2>Duraklatıldı</h2>
+  <p class="giris-alt">Mia bekliyor. Hazır olunca devam et.</p>
+  <button class="big open" id="devam" type="button">▶ Devam</button>
+  <button class="big hint ust8" id="durakSes" type="button">🔊 Ses açık</button>
+  <button class="big del ust8" id="durakBastan" type="button">🔁 Bu bulmacayı baştan</button>
+ </div>
+</div>
+<div id="girisEkrani" class="overlay giris-ekran" role="dialog" aria-modal="true" aria-label="Sihirli Makine">
+ <div class="fcard giris-kart">
+  <svg class="pit giris-pit" viewBox="0 0 100 100" aria-hidden="true">
+   <g class="ant"><line x1="50" y1="8" x2="50" y2="24" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="#f472b6"/></g>
+   <rect x="16" y="22" width="68" height="54" rx="18" fill="#e0e7ff" stroke="#6366f1" stroke-width="4"/>
+   <g class="eyes"><circle class="eye" cx="37" cy="46" r="7" fill="#1e1b4b"/><circle class="eye" cx="63" cy="46" r="7" fill="#1e1b4b"/></g>
+   <g class="eyes-h" fill="none" stroke="#1e1b4b" stroke-width="5" stroke-linecap="round"><path d="M29 50 Q37 40 45 50"/><path d="M55 50 Q63 40 71 50"/></g>
+   <circle cx="27" cy="58" r="5" fill="#fbcfe8"/><circle cx="73" cy="58" r="5" fill="#fbcfe8"/>
+   <path class="m-smile" d="M38 60 Q50 72 62 60" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <ellipse class="m-o" cx="50" cy="64" rx="6" ry="7" fill="#1e1b4b"/>
+   <path class="m-flat" d="M40 66 Q50 61 60 66" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <rect x="30" y="78" width="40" height="15" rx="8" fill="#a5b4fc"/>
+  </svg>
+  <h2>Sihirli Makine</h2>
+  <p class="giris-alt">Mia ile sayıların sırrını bul!</p>
+  <div class="yukleniyor" id="yukleniyor" aria-hidden="true"><span></span></div>
+  <p id="girisOzet" class="giris-ozet">Yükleniyor…</p>
+  <button class="big open ust8" id="girisOyna" type="button" disabled>Yükleniyor…</button>
+  <button class="big hint ust8" id="girisNasil" type="button">Nasıl oynanır?</button>
+ </div>
+</div>
+<script>(function () {
   'use strict';
   var kok = typeof window !== 'undefined' ? window : {};
 
@@ -535,32 +619,105 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     return lines.join('\n');
   }
 
+
+  function htmlKacis(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function guvenliRenk(c) { return /^#[0-9a-fA-F]{6}$/.test(c) ? c : '#6366f1'; }
+  function bosDurum() {
+    return { yildiz: {}, cozuldu: {}, harcanan: 0, ses: true, gunluk: { son: '', seri: 0, enIyi: 0, bitenTarih: '' } };
+  }
+  function tarihTamam(s) { return typeof s === 'string' && (s === '' || /^\d{4}-\d{2}-\d{2}$/.test(s)); }
+  function duzSayi(n, lo, hi) { return typeof n === 'number' && n === Math.floor(n) && n >= lo && n <= hi; }
+  function kayitTemizle(k) {
+    var bos = bosDurum();
+    if (k == null) return { durum: bos, bozuk: false };
+    if (typeof k !== 'object' || Array.isArray(k)) return { durum: bos, bozuk: true };
+    var bozuk = false, yildiz = {}, cozuldu = {};
+    if (k.yildiz == null) yildiz = {};
+    else if (typeof k.yildiz !== 'object' || Array.isArray(k.yildiz)) bozuk = true;
+    else Object.keys(k.yildiz).forEach(function (id) {
+      if (!/^[1-9][0-9]*$/.test(id)) { bozuk = true; return; }
+      var n = +id, v = k.yildiz[id];
+      if (n < 1 || n > LEVELS.length || !duzSayi(v, 0, 3)) { bozuk = true; return; }
+      if (v > 0) yildiz[n] = v;
+    });
+    if (k.cozuldu == null) cozuldu = {};
+    else if (typeof k.cozuldu !== 'object' || Array.isArray(k.cozuldu)) bozuk = true;
+    else Object.keys(k.cozuldu).forEach(function (id) {
+      if (!/^[1-9][0-9]*$/.test(id)) { bozuk = true; return; }
+      var n = +id;
+      if (n < 1 || n > LEVELS.length) { bozuk = true; return; }
+      if (k.cozuldu[id] === true) cozuldu[n] = true;
+      else if (k.cozuldu[id] !== false) bozuk = true;
+    });
+    var harcanan = 0;
+    if (k.harcanan != null && k.harcanan !== 0) {
+      if (!duzSayi(k.harcanan, 0, 9999)) bozuk = true;
+      else harcanan = k.harcanan;
+    }
+    var ses = true;
+    if (k.ses != null) {
+      if (typeof k.ses !== 'boolean') bozuk = true;
+      else ses = k.ses;
+    }
+    var gunluk = { son: '', seri: 0, enIyi: 0, bitenTarih: '' };
+    if (k.gunluk == null) { /* varsayılan */ }
+    else if (typeof k.gunluk !== 'object' || Array.isArray(k.gunluk)) bozuk = true;
+    else {
+      var g = k.gunluk;
+      var son = g.son == null ? '' : g.son;
+      var biten = g.bitenTarih == null ? '' : g.bitenTarih;
+      var seri = g.seri == null ? 0 : g.seri;
+      var enIyi = g.enIyi == null ? 0 : g.enIyi;
+      if (!tarihTamam(son) || !tarihTamam(biten) || !duzSayi(seri, 0, 9999) || !duzSayi(enIyi, 0, 9999)) bozuk = true;
+      else gunluk = { son: son, seri: seri, enIyi: enIyi, bitenTarih: biten };
+    }
+    return { durum: { yildiz: yildiz, cozuldu: cozuldu, harcanan: harcanan, ses: ses, gunluk: gunluk }, bozuk: bozuk };
+  }
+  function baglantiOku(hash) {
+    if (typeof hash !== 'string' || hash.indexOf('#m=') !== 0) return null;
+    return decodeCustom(hash) || { hata: true };
+  }
+
   kok.SIHIR = { LEVELS: LEVELS, RULES: RULES, PAKETLER: PAKETLER, newPuzzle: newPuzzle, machine: machine, chestTarget: chestTarget,
     solve: solve, feedback: feedback, stars: stars, hintText: hintText, customLevel: customLevel,
     packDone: packDone, nextLevelId: nextLevelId, shareText: shareText,
     dateKey: dateKey, dayBefore: dayBefore, seedOf: seedOf, mulberry: mulberry, dailyPuzzle: dailyPuzzle,
-    nextStreak: nextStreak, shownStreak: shownStreak, encodeCustom: encodeCustom, decodeCustom: decodeCustom };
+    nextStreak: nextStreak, shownStreak: shownStreak, encodeCustom: encodeCustom, decodeCustom: decodeCustom,
+    htmlKacis: htmlKacis, guvenliRenk: guvenliRenk, bosDurum: bosDurum, kayitTemizle: kayitTemizle, baglantiOku: baglantiOku };
 
   if (typeof document === 'undefined') return;
 
   /* ======================= Arayüz ======================= */
   var $ = function (id) { return document.getElementById(id); };
   var KEY = 'sihir.v2';
-  var durum = { yildiz: {}, cozuldu: {}, harcanan: 0, gunluk: { son: '', seri: 0, enIyi: 0, bitenTarih: '' } };
+  var yuklenen = { durum: bosDurum(), bozuk: false };
   try {
-    var k = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem('sihir.v1') || 'null');
-    if (k && k.yildiz) { durum.yildiz = k.yildiz; durum.cozuldu = k.cozuldu || {}; durum.harcanan = k.harcanan || 0; if (k.gunluk) durum.gunluk = k.gunluk; }
-  } catch (e) {}
+    var ham = localStorage.getItem(KEY);
+    if (ham == null) ham = localStorage.getItem('sihir.v1');
+    if (ham != null && ham !== '') yuklenen = kayitTemizle(JSON.parse(ham));
+  } catch (e) { yuklenen = { durum: bosDurum(), bozuk: true }; }
+  var durum = yuklenen.durum;
+  var kayitBozuk = !!yuklenen.bozuk;
+  var baglantiHata = false;
   function kaydet() { try { localStorage.setItem(KEY, JSON.stringify(durum)); } catch (e) {} }
+  if (kayitBozuk) kaydet();
 
-  var mod = 'seviye', paket = 'baslangic', L, bulmaca, giris = [], tahmin = [], aktif = 'giris', kosu = 0, hatali = 0, ipucuSayisi = 0, sesAcik = true, ac = null;
+  var mod = 'seviye', paket = 'baslangic', L, bulmaca, giris = [], tahmin = [], aktif = 'giris', kosu = 0, hatali = 0, ipucuSayisi = 0, sesAcik = durum.ses !== false, ac = null;
   var yap = { kural: 'same', n: 3, sayilar: [] }, yapLink = '', pitT = 0, sonSonuc = null, sonMetin = '';
 
   var SEVINC = ['Süpersin! 🎉', 'Harikasın! 🌟', 'Makineyi çözdün! 🤩', 'Bravo, kaşif! 🧭'];
   var CESARET = ['Olsun, tekrar dene! 💪', 'Makineyi biraz daha incele 🔍', 'Sen yaparsın, ben inanıyorum! 🤖', 'Her deneme seni yaklaştırır ✨'];
 
   function bugun() { return dateKey(new Date()); }
-  function toplamYildiz() { var t = 0; for (var q in durum.yildiz) t += durum.yildiz[q]; return Math.max(0, t - (durum.harcanan || 0)); }
+  function toplamYildiz() {
+    var t = 0;
+    Object.keys(durum.yildiz).forEach(function (q) { if (typeof durum.yildiz[q] === 'number') t += durum.yildiz[q]; });
+    return Math.max(0, t - (typeof durum.harcanan === 'number' ? durum.harcanan : 0));
+  }
   function pit(durumAdi, ms) {
     var el = $('pit'); el.setAttribute('class', 'pit' + (durumAdi ? ' ' + durumAdi : ''));
     clearTimeout(pitT); if (durumAdi) pitT = setTimeout(function () { el.setAttribute('class', 'pit'); }, ms || 1200);
@@ -569,6 +726,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     if (!sesAcik) return;
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended' && ac.resume) ac.resume();
       var o = ac.createOscillator(), g = ac.createGain();
       o.frequency.value = f; o.type = 'triangle'; g.gain.value = 0.08;
       o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + (s || 0.15));
@@ -583,12 +741,14 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     }
   }
   function mesaj(id, t) { $(id).textContent = t; }
-  function yildizYazi(s) { return new Array(s + 1).join('⭐'); }
+  function yildizYazi(s) { s = duzSayi(s, 1, 3) ? s : 0; return new Array(s + 1).join('⭐'); }
   function sec(a) { return a[Math.floor(Math.random() * a.length)]; }
   function tema() {
     var c = L.color;
-    document.documentElement.style.setProperty('--c1', c[0]); document.documentElement.style.setProperty('--c2', c[1]);
-    document.querySelector('meta[name=theme-color]').setAttribute('content', c[1]);
+    document.documentElement.style.setProperty('--c1', guvenliRenk(c[0]));
+    document.documentElement.style.setProperty('--c2', guvenliRenk(c[1]));
+    var meta = document.querySelector('meta[name=theme-color]');
+    if (meta) meta.setAttribute('content', guvenliRenk(c[1]));
   }
   function ustCiz() {
     $('toplam').textContent = '⭐ ' + toplamYildiz();
@@ -605,8 +765,9 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     LEVELS.filter(function (x) { return x.pack === paket; }).forEach(function (x, idx) {
       var acik = seviyeAcikMi(x.id), b = document.createElement('button');
       b.className = 'lv' + (L && L.id === x.id ? ' on' : '') + (acik ? '' : ' locked');
-      b.style.background = 'linear-gradient(' + x.color[0] + ',' + x.color[1] + ')';
-      b.innerHTML = '<span>' + (acik ? (idx + 1) : '🔒') + '</span><small>' + (yildizYazi(durum.yildiz[x.id] || 0) || '&nbsp;') + '</small>';
+      b.style.background = 'linear-gradient(' + guvenliRenk(x.color[0]) + ',' + guvenliRenk(x.color[1]) + ')';
+      var yazi = yildizYazi(durum.yildiz[x.id]) || '\u00a0';
+      b.innerHTML = '<span>' + htmlKacis(acik ? String(idx + 1) : '🔒') + '</span><small>' + htmlKacis(yazi) + '</small>';
       b.setAttribute('aria-label', 'Seviye ' + x.id + ' ' + x.name);
       b.onclick = function () { if (acik) baslat(x, 'seviye'); else mesaj('sMsg', '🔒 Önce önceki sandığı aç!'); };
       kutu.appendChild(b);
@@ -670,19 +831,26 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
   }
   function aktifListe() { return aktif === 'yap' ? yap.sayilar : (aktif === 'giris' ? giris : tahmin); }
   function sayiEkle(d) {
+    if (ekranKapali()) return;
     var hedef = aktifListe(), lim = aktif === 'yap' ? yap.n : L.n;
     if (hedef.length >= lim) { mesaj(aktif === 'yap' ? 'yMsg' : (aktif === 'giris' ? 'mMsg' : 'sMsg'), 'Kutular doldu! Sil ya da devam et.'); return; }
     hedef.push(d); bip(300 + d * 40, 0.08); cizSlotlar();
+    var kutu = $(aktif === 'yap' ? 'yapSlots' : (aktif === 'giris' ? 'girisSlots' : 'tahminSlots'));
+    var son = kutu && kutu.lastElementChild;
+    if (son && son.classList.contains('tile')) son.classList.add('yeni');
   }
   function calistir() {
+    if (ekranKapali()) return;
     if (!giris.length) { mesaj('mMsg', 'Önce makineye bir sayı koy!'); return; }
     var cikti = machine(giris, L); kosu++;
     var mbox = $('mbox'); mbox.classList.remove('go'); void mbox.offsetWidth; mbox.classList.add('go'); bip(520, 0.2); pit('dusun', 900);
     var satir = document.createElement('div'); satir.className = 'lrow';
     giris.forEach(function (d) { satir.appendChild(tile(d)); });
     var ok = document.createElement('span'); ok.className = 'arrow'; ok.textContent = '➜'; satir.appendChild(ok);
-    cikti.forEach(function (d) { satir.appendChild(tile(d)); });
-    $('gunluk').insertBefore(satir, $('gunluk').firstChild);
+    cikti.forEach(function (d) { var t = tile(d); t.classList.add('yeni'); satir.appendChild(t); });
+    var gun = $('gunluk');
+    gun.insertBefore(satir, gun.firstChild);
+    while (gun.children.length > 30) gun.removeChild(gun.lastChild);
     mesaj('mMsg', '✨ Makine bunu yaptı! Ne fark ettin?'); giris = []; cizSlotlar();
   }
   function konfeti() {
@@ -697,7 +865,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     var r = $('rozetler'); r.innerHTML = '';
     PAKETLER.forEach(function (p) {
       var d = document.createElement('div'); d.className = 'rozet' + (packDone(durum.cozuldu, p.id) ? ' var' : '');
-      d.innerHTML = '<b>' + p.rozet + '</b>' + p.name.replace(/^\S+\s/, ''); r.appendChild(d);
+      d.innerHTML = '<b>' + htmlKacis(p.rozet) + '</b>' + htmlKacis(String(p.name).replace(/^\S+\s/, '')); r.appendChild(d);
     });
     $('fYildiz').textContent = 'Toplam ⭐ ' + toplamYildiz(); $('final').classList.remove('hide'); konfeti();
   }
@@ -713,6 +881,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     $('pWa').href = 'https://wa.me/?text=' + encodeURIComponent(sonMetin); $('pSistem').hidden = !(navigator.share); $('paylas').classList.remove('hide');
   }
   function sandikAc() {
+    if (ekranKapali()) return;
     if (tahmin.length !== L.n) { mesaj('sMsg', 'Sandık için ' + L.n + ' sayı yaz!'); return; }
     if (solve(bulmaca, L, tahmin)) {
       var s = Math.max(1, stars(kosu) - Math.min(ipucuSayisi, 2)), ek = '', oncekiPaket = false;
@@ -736,15 +905,22 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
         }
         sonrakiButon('🎮 Seviyelere Git →', function () { modGoster('seviye'); baslat(LEVELS[nextLevelId(durum.cozuldu) - 1], 'seviye'); });
       }
+      var kart = $('kSandik'); kart.classList.remove('zafer'); void kart.offsetWidth; kart.classList.add('zafer');
       kaydet(); mesaj('sMsg', sec(SEVINC) + ' ' + yildizYazi(s) + ek);
       bip(660, 0.15); setTimeout(function () { bip(880, 0.25); }, 160); konfeti(); seviyeCiz();
     } else {
       var fb = feedback(tahmin, L, bulmaca), dogru = fb.filter(Boolean).length; hatali++;
       slots($('tahminSlots'), tahmin, fb.map(function (b) { return b ? 'ok' : 'bad'; }), L.n);
+      var kart2 = $('kSandik'); kart2.classList.remove('salla'); void kart2.offsetWidth; kart2.classList.add('salla');
       var yon = kosu === 0 ? ' Önce makineyi birkaç kez çalıştır!' : (hatali >= 3 ? ' İpucu istersen 💡 düğmesine bas.' : '');
       mesaj('sMsg', (dogru > 0 ? 'Neredeyse! ' + dogru + ' kutu doğru ✅. ' : 'Henüz değil. ') + sec(CESARET) + yon);
       bip(200, 0.25); pit('uzgun', 2000);
-      setTimeout(function () { tahmin = []; cizSlotlar(); }, 1400);
+      var foto = tahmin.slice();
+      setTimeout(function () {
+        var ayni = tahmin.length === foto.length && tahmin.every(function (d, i) { return d === foto[i]; });
+        if (!ayni) return;
+        tahmin = []; cizSlotlar();
+      }, 1400);
     }
   }
   function ipucuVer() {
@@ -769,20 +945,95 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(metin).then(bitti, yedek); else yedek();
   }
   function sifirlaTum() {
-    durum = { yildiz: {}, cozuldu: {}, harcanan: 0, gunluk: { son: '', seri: 0, enIyi: 0, bitenTarih: '' } };
+    var ses = durum.ses !== false;
+    durum = bosDurum();
+    durum.ses = ses;
+    sesAcik = ses;
+    sesCiz();
     kaydet(); modGoster('seviye'); baslat(LEVELS[0], 'seviye');
+  }
+  function ekranKapali() {
+    return ['girisEkrani', 'duraklat', 'final', 'paylas'].some(function (id) {
+      var el = $(id); return el && !el.classList.contains('hide');
+    });
+  }
+  function sesCiz() {
+    $('ses').textContent = sesAcik ? '🔊' : '🔇';
+    $('ses').setAttribute('aria-pressed', sesAcik ? 'true' : 'false');
+    var b = $('durakSes');
+    if (b) b.textContent = sesAcik ? '🔊 Ses açık' : '🔇 Ses kapalı';
+  }
+  function kapatGiris() {
+    var el = $('girisEkrani');
+    if (!el || el.classList.contains('hide')) return;
+    el.classList.add('kapanir');
+    setTimeout(function () { el.classList.add('hide'); }, 260);
+  }
+  function hazirGiris() {
+    var btn = $('girisOyna'), ozet = $('girisOzet'), yuk = $('yukleniyor');
+    var coz = Object.keys(durum.cozuldu).length;
+    if (yuk) yuk.classList.add('hide');
+    if (baglantiHata) ozet.textContent = 'Bu bağlantı okunamadı. Seviyelerden devam edebilirsin.';
+    else if (kayitBozuk && coz === 0 && toplamYildiz() === 0) ozet.textContent = 'Kayıt okunamadı. Yeni bir oyun başlıyor.';
+    else if (kayitBozuk) ozet.textContent = 'Kaydın bir kısmı düzeltilerek korundu.';
+    else if (coz > 0) ozet.textContent = '⭐ ' + toplamYildiz() + ' · ' + coz + ' sandık açıldı';
+    else ozet.textContent = '16 seviye · reklamsız · çevrimdışı';
+    btn.textContent = coz > 0 ? 'Devam et' : 'Oyna';
+    btn.disabled = false;
+  }
+  function kayitBanner() {
+    if (!kayitBozuk) return;
+    $('banner').classList.remove('hide');
+    $('banner').textContent = (Object.keys(durum.cozuldu).length || toplamYildiz())
+      ? 'Kaydın bir kısmı düzeltilerek korundu.'
+      : 'Kayıt okunamadı. Yeni bir oyun başlıyor.';
+  }
+  function baglantiBanner() {
+    baglantiHata = true;
+    $('banner').classList.remove('hide');
+    $('banner').textContent = 'Bu bağlantı okunamadı. Seviyelerden devam edebilirsin.';
+  }
+  function durakAc() {
+    if (ekranKapali()) return;
+    sesCiz();
+    $('duraklat').classList.remove('hide');
+    var d = $('devam'); if (d) d.focus();
+  }
+  function durakKapat() { $('duraklat').classList.add('hide'); }
+  function bulmacayiBastan() {
+    if (!L) return;
+    var ayni = (mod === 'gunluk' || mod === 'ozel') ? bulmaca : null;
+    durakKapat();
+    baslat(L, mod, ayni);
   }
 
   /* Klavye: 0-9 yaz, Backspace sil, Enter çalıştır/aç, Tab kutu değiştir, Esc kapat */
   function klavye(e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || '', kb = !!(e.target && e.target.classList && e.target.classList.contains('kbin'));
-    if (!kb && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT')) return;
+    var girisAcik = $('girisEkrani') && !$('girisEkrani').classList.contains('hide');
+    if (girisAcik) {
+      if (e.key === 'Enter' && !$('girisOyna').disabled) { e.preventDefault(); kapatGiris(); }
+      return;
+    }
     if (!$('paylas').classList.contains('hide')) { if (e.key === 'Escape') $('paylas').classList.add('hide'); return; }
     if (!$('final').classList.contains('hide')) { if (e.key === 'Escape') $('final').classList.add('hide'); return; }
+    if (!$('duraklat').classList.contains('hide')) { if (e.key === 'Escape') durakKapat(); return; }
+    if (!kb && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT')) return;
+    if (e.key === 'Escape') { durakAc(); return; }
     if (!kb && /^[0-9]$/.test(e.key)) { sayiEkle(+e.key); e.preventDefault(); return; }
     if (!kb && e.key === 'Backspace') { aktifListe().pop(); cizSlotlar(); e.preventDefault(); return; }
-    if (e.key === 'Tab' && aktif !== 'yap') { aktif = aktif === 'giris' ? 'tahmin' : 'giris'; cizSlotlar(); if (kb) kbOdak(aktif); e.preventDefault(); return; }
+    if (e.key === 'Tab' && aktif !== 'yap') {
+      if (kb) {
+        if (!e.shiftKey && aktif === 'giris') { aktif = 'tahmin'; cizSlotlar(); kbOdak('tahmin'); e.preventDefault(); }
+        else if (e.shiftKey && aktif === 'tahmin') { aktif = 'giris'; cizSlotlar(); kbOdak('giris'); e.preventDefault(); }
+        return;
+      }
+      aktif = aktif === 'giris' ? 'tahmin' : 'giris';
+      cizSlotlar();
+      e.preventDefault();
+      return;
+    }
     if (e.key === 'Enter' && tag !== 'BUTTON') {
       e.preventDefault();
       if (aktif === 'yap') yapUret(); else if (aktif === 'giris') calistir(); else if (!$('ac').disabled) sandikAc();
@@ -797,6 +1048,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     inp.addEventListener('focus', function () { aktif = grup; cizSlotlar(); });
     inp.addEventListener('pointerdown', function () { aktif = grup; cizSlotlar(); });
     inp.addEventListener('input', function () {
+      if (ekranKapali()) { inp.value = ' '; return; }
       aktif = grup; var v = inp.value;
       if (v.length === 0) { aktifListe().pop(); cizSlotlar(); }
       else { var r = v.replace(/\D/g, ''); for (var i = 0; i < r.length; i++) sayiEkle(+r.charAt(i)); }
@@ -813,7 +1065,7 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     for (var d = 0; d <= 9; d++) {
       (function (d) {
         var b = document.createElement('button'); b.className = 'key d' + d; b.textContent = d;
-        b.setAttribute('aria-label', 'Sayı ' + d); b.onclick = function () { sayiEkle(d); }; pad.appendChild(b);
+        b.type = 'button'; b.setAttribute('aria-label', 'Sayı ' + d); b.onclick = function () { sayiEkle(d); }; pad.appendChild(b);
       })(d);
     }
     $('girisSlots').onclick = function () { kbDokun('giris'); };
@@ -825,7 +1077,18 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
     $('yapKopyala').onclick = function () { kopyala(yapLink, 'yMsg'); };
     $('yapDene').onclick = function () { var c = decodeCustom(yapLink.slice(yapLink.indexOf('#'))); if (c) ozelBaslat(c); };
     $('calistir').onclick = calistir; $('ac').onclick = sandikAc; $('ipucu').onclick = ipucuVer;
-    $('ses').onclick = function () { sesAcik = !sesAcik; $('ses').textContent = sesAcik ? '🔊' : '🔇'; };
+    $('ses').onclick = function () { sesAcik = !sesAcik; durum.ses = sesAcik; sesCiz(); kaydet(); };
+    $('durak').onclick = durakAc;
+    $('devam').onclick = durakKapat;
+    $('durakSes').onclick = function () { sesAcik = !sesAcik; durum.ses = sesAcik; sesCiz(); kaydet(); };
+    $('durakBastan').onclick = bulmacayiBastan;
+    $('girisOyna').onclick = kapatGiris;
+    $('girisNasil').onclick = function () {
+      kapatGiris();
+      var az = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      $('seo').scrollIntoView({ behavior: az ? 'auto' : 'smooth', block: 'start' });
+    };
+    sesCiz();
     $('sifirla').onclick = function () { if (confirm('Tüm yıldızlar, rozetler ve seri silinsin mi?')) sifirlaTum(); };
     $('fKapat').onclick = function () { $('final').classList.add('hide'); };
     $('fPaylas').onclick = function () { paylasAc({ tur: 'final', toplam: toplamYildiz() }); };
@@ -845,9 +1108,21 @@ details{font-size:14px}summary{font-weight:800;cursor:pointer;min-height:36px}
       };
     });
     document.addEventListener('keydown', klavye);
-    window.addEventListener('hashchange', function () { var c = decodeCustom(location.hash); if (c) ozelBaslat(c); });
-    var c0 = decodeCustom(location.hash);
-    if (c0) ozelBaslat(c0); else { modGoster('seviye'); baslat(LEVELS[nextLevelId(durum.cozuldu) - 1], 'seviye'); }
+    window.addEventListener('hashchange', function () {
+      var c = baglantiOku(location.hash);
+      if (!c) return;
+      if (c.hata) { baglantiBanner(); if (!$('girisEkrani').classList.contains('hide')) hazirGiris(); return; }
+      kapatGiris(); ozelBaslat(c);
+    });
+    var c0 = baglantiOku(location.hash);
+    if (c0 && !c0.hata) { kapatGiris(); ozelBaslat(c0); }
+    else {
+      modGoster('seviye');
+      baslat(LEVELS[nextLevelId(durum.cozuldu) - 1], 'seviye');
+      if (c0 && c0.hata) baglantiBanner();
+      else kayitBanner();
+      hazirGiris();
+    }
   }
   /* Çevrimdışı kullanım için servis çalışanı (yalnızca https ve localhost'ta çalışır) */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

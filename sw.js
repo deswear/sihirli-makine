@@ -1,7 +1,7 @@
 // Sihirli Makine: çevrimdışı servis çalışanı.
 // Strateji: sayfa (HTML) için önce ağ (güncelleme hemen gelir), ağ yoksa önbellek; diğer dosyalar önbellek öncelikli + arka planda yenileme. Ağ yoksa oyun yine açılır.
 // Sürüm değişince eski önbellek silinir. Hiçbir kullanıcı verisi saklanmaz ya da gönderilmez.
-const SURUM = 'sihirli-makine-v2';
+const SURUM = 'sihirli-makine-v3';
 const DOSYALAR = [
   './',
   './index.html',
@@ -10,7 +10,11 @@ const DOSYALAR = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './fonts/fredoka-latin-600-normal.woff2',
+  './fonts/fredoka-latin-700-normal.woff2',
+  './fonts/fredoka-latin-ext-600-normal.woff2',
+  './fonts/fredoka-latin-ext-700-normal.woff2'
 ];
 
 self.addEventListener('install', (olay) => {
