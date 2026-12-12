@@ -1,7 +1,7 @@
 // Sihirli Makine: çevrimdışı servis çalışanı.
 // Strateji: sayfa (HTML) için önce ağ (güncelleme hemen gelir), ağ yoksa önbellek; diğer dosyalar önbellek öncelikli + arka planda yenileme. Ağ yoksa oyun yine açılır.
 // Sürüm değişince yalnızca bu uygulamanın eski önbelleği silinir. Hiçbir kullanıcı verisi saklanmaz ya da gönderilmez.
-const SURUM = 'sihirli-makine-v4';
+const SURUM = 'sihirli-makine-v5';
 const ON_EK = 'sihirli-makine-';
 const DOSYALAR = [
   './',
