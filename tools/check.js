@@ -104,7 +104,7 @@ fontFiles.forEach(function (file) {
   assert(html.indexOf(file) !== -1, 'page does not use ' + file);
 });
 const worker = read('sw.js');
-assert(worker.indexOf('sihirli-makine-v4') !== -1, 'service worker cache version was not bumped');
+assert(worker.indexOf('sihirli-makine-v5') !== -1, 'service worker cache version was not bumped to v5');
 assert(worker.indexOf('startsWith(ON_EK)') !== -1, 'service worker must scope cache cleanup to its own prefix');
 fontFiles.forEach(function (file) {
   assert(worker.indexOf(file) !== -1, 'service worker does not cache ' + file);
@@ -116,6 +116,8 @@ assert(readme.indexOf('docs/ekran.png') !== -1, 'README is missing the screensho
 const shot = path.join(root, 'docs/ekran.png');
 assert(fs.existsSync(shot) && fs.statSync(shot).size > 10000, 'docs/ekran.png is missing');
 
+assert(/id="dil"/.test(html) && /TR<\/span>\s*\|\s*<span[^>]*>EN/.test(html), 'TR | EN language toggle button missing');
+
 const textParts = [html, worker, readme, read('manifest.json'), read('voltcut-gizlilik.html'), read('sitemap.xml'), read('robots.txt')];
 const blob = textParts.join('\n');
 assert(!/\/home\/|\/Users\/|[A-Za-z]:\\{1,2}[A-Za-z]/.test(blob), 'local filesystem path found');
@@ -125,6 +127,7 @@ assert(!/AKIA[0-9A-Z]{16}|-----BEGIN |ghp_[A-Za-z0-9]|xox[baprs]-/.test(blob), '
 const game = scripts.filter(function (block) { return !/application\/ld\+json/i.test(block.attrs); })[0];
 assert(game, 'game script missing');
 if (game) {
+  assert(!/\.(?:innerHTML|outerHTML|insertAdjacentHTML)\b|\beval\s*\(|\bnew\s+Function\b/.test(game.body), 'game script must not use innerHTML/outerHTML/eval');
   const context = { console: console };
   context.window = context;
   vm.createContext(context);
@@ -136,10 +139,48 @@ if (game) {
   const S = context.SIHIR;
   assert(S, 'SIHIR was not exported');
   if (S) {
-    assert(S.LEVELS.length === 16, 'expected 16 levels');
+    assert(S.LEVELS.length === 20, 'expected 20 levels, found ' + S.LEVELS.length);
+    assert(S.PAKETLER.length === 4 && S.PAKETLER[3].id === 'kuantum', 'expected 4 packs ending with kuantum');
     assert(S.machine([1, 2, 3], 1).join('') === '123', 'identity machine failed');
     const add2 = S.LEVELS.filter(function (level) { return level.rule === 'add2'; })[0];
     assert(S.machine([9], add2).join('') === '1', 'add2 should wrap 9 to 1');
+
+    // Quantum Master tier (Levels 17..20)
+    assert(S.machine([0, 1, 2, 9], 17).join('') === '9870', 'qmirror (Level 17) failed');
+    assert(S.machine([1, 2, 3, 4], 18).join('') === '2357', 'qchain (Level 18) failed');
+    assert(S.machine([1, 2, 3, 4], 19).join('') === '5678', 'qspin (Level 19) failed');
+    assert(S.machine([2, 5, 1, 8], 20).join('') === '4930', 'qsuper (Level 20) failed');
+    assert(S.encodeCustom('qsuper', [2, 5, 1, 8]) === '#m=qsuper~2518', 'quantum custom link encoding failed');
+    assert(S.decodeCustom('#m=qsuper~2518').chest.join('') === '2518', 'quantum custom link decoding failed');
+
+    // Quick Solve & Combo Star Badge logic
+    assert(S.isQuickSolve(2, 0, 0) === true && S.isQuickSolve(4, 0, 0) === false && S.isQuickSolve(2, 1, 0) === false && S.isQuickSolve(2, 0, 1) === false, 'isQuickSolve thresholds failed');
+    assert(S.nextCombo(0, 0) === 1 && S.nextCombo(2, 0) === 3 && S.nextCombo(3, 1) === 0, 'nextCombo streak logic failed');
+
+    // TR / EN i18n checks
+    assert(S.I18N && S.I18N.tr && S.I18N.en, 'I18N tr/en dictionary missing');
+    const trKeys = Object.keys(S.I18N.tr).sort();
+    const enKeys = Object.keys(S.I18N.en).sort();
+    assert(JSON.stringify(trKeys) === JSON.stringify(enKeys), 'TR and EN dictionary keys do not match');
+    Object.keys(S.RULES).forEach(function (rid) {
+      const r = S.RULES[rid];
+      assert(r.name && r.enName && r.hint && r.enHint && r.story && r.enStory, 'missing TR/EN fields on rule ' + rid);
+      assert(r.name !== r.enName && r.hint !== r.enHint, 'untranslated rule ' + rid);
+    });
+    S.PAKETLER.forEach(function (p) {
+      assert(p.name && p.enName && p.name !== p.enName, 'missing TR/EN pack name on ' + p.id);
+    });
+    assert(S.detectLang('?lang=en', 'tr') === 'en', 'URL ?lang=en should override stored tr');
+    assert(S.detectLang('?foo=1&lang=EN', '') === 'en', 'URL &lang=EN should resolve to en');
+    assert(S.detectLang('', 'en') === 'en', 'stored en should resolve to en');
+    assert(S.detectLang('?lang=<script>', '') === 'tr', 'invalid lang should fall back to tr');
+    assert(S.hintText(17, 'en').indexOf('Subtracts each digit from 9') !== -1, 'English hintText failed');
+    assert(S.hintText(17, 'tr').indexOf('Her sayıyı 9') !== -1, 'Turkish hintText failed');
+    const enShare = S.shareText({ tur: 'seviye', sira: 17, yildiz: 3, kosu: 2, hatali: 0, hizli: true, kombo: 3, url: 'https://deswear.github.io/sihirli-makine/?lang=en' }, 'en');
+    assert(enShare.indexOf('Magic Machine — Level 17 · Quantum Mirror') !== -1 && enShare.indexOf('⚡ Quick Solve · 🔥 Combo x3') !== -1, 'English share card failed');
+    const trShare = S.shareText({ tur: 'final', toplam: 60 }, 'tr');
+    assert(trShare.indexOf('20 makinenin hepsini çözdüm') !== -1, 'Turkish final share card failed');
+
     const puzzle = S.newPuzzle(1, function () { return 0; });
     assert(puzzle.chest.join('') === '000', 'seeded puzzle failed');
     assert(S.solve(puzzle, 1, [0, 0, 0]) === true, 'correct chest should open');
@@ -173,12 +214,12 @@ if (game) {
     const healed = S.kayitTemizle(JSON.parse('{"yildiz":{"__proto__":{"polluted":true}},"cozuldu":{}}'));
     assert(healed.durum.yildiz.polluted === undefined && ({}).polluted === undefined, 'prototype key leaked');
     const good = S.kayitTemizle({
-      yildiz: { '2': 2 },
-      cozuldu: { '1': true, '2': true },
+      yildiz: { '2': 2, '20': 3 },
+      cozuldu: { '1': true, '2': true, '20': true },
       harcanan: 1,
       gunluk: { son: '2026-12-09', seri: 3, enIyi: 4, bitenTarih: '2026-12-09' }
     });
-    assert(good.bozuk === false && good.durum.ses === true && good.durum.gunluk.seri === 3, 'clean save was rewritten');
+    assert(good.bozuk === false && good.durum.ses === true && good.durum.gunluk.seri === 3 && good.durum.yildiz[20] === 3, 'clean save was rewritten');
     const day = '2026-12-10';
     assert(JSON.stringify(S.dailyPuzzle(day)) === JSON.stringify(S.dailyPuzzle(day)), 'daily puzzle is not stable');
     assert(S.nextStreak('2026-12-09', 4, day) === 5, 'streak should continue from yesterday');

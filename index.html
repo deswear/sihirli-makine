@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; manifest-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; media-src 'none'; style-src 'self' 'sha256-sWVk4EqKuQbSrR6K5apFH2EEOWvdq886ztGMyLSmHc4='; script-src 'self' 'sha256-guFhxz9BT/diUCHIp7dwVXEmPnhM3POtJzjvu9IAts0=' 'sha256-Jf+4cRqb7UKT/YyMcFnxMHqIz29obHyGuSWNlLuweZE='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; manifest-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; media-src 'none'; style-src 'self' 'sha256-LqfhmZO8V5sbQ728j5sZ71a4lu2xeq9sb+pAROgH/CY='; script-src 'self' 'sha256-vk23xXMwRH4Da5RssvjXEn1QolcPdPB4+DjgC2jkBsY=' 'sha256-1ARufMNxhWg/vlEk2rh/C1BC2CuZw8YoO/n1OORslvI='">
 <meta name="theme-color" content="#7c3aed">
 <title>Sihirli Makine — Çocuklar İçin Ücretsiz Matematik ve Örüntü Oyunu</title>
-<meta name="description" content="Mia ile sayıların sırrını bul! 7–12 yaş için ücretsiz, reklamsız ve çevrimdışı çalışan örüntü bulmaca oyunu: 16 seviye, Günün Makinesi ve kendi makineni yap.">
+<meta name="description" content="Mia ile sayıların sırrını bul! 7–12 yaş için ücretsiz, reklamsız ve çevrimdışı çalışan örüntü bulmaca oyunu: 20 seviye, Günün Makinesi ve kendi makineni yap.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://deswear.github.io/sihirli-makine/">
 <meta property="og:type" content="website">
@@ -34,11 +34,11 @@
    "@type": "VideoGame",
    "@id": "https://deswear.github.io/sihirli-makine/#oyun",
    "name": "Sihirli Makine",
-   "alternateName": "Mia ile sayıların sırrını bul!",
-   "description": "Mia ile sayıların sırrını bul! 7–12 yaş için ücretsiz, reklamsız ve çevrimdışı çalışan örüntü bulmaca oyunu: 16 seviye, Günün Makinesi ve kendi makineni yap.",
+   "alternateName": "Magic Machine — Mia ile sayıların sırrını bul!",
+   "description": "Mia ile sayıların sırrını bul! 7–12 yaş için ücretsiz, reklamsız ve çevrimdışı çalışan örüntü bulmaca oyunu: 20 seviye, Günün Makinesi ve kendi makineni yap.",
    "url": "https://deswear.github.io/sihirli-makine/",
    "image": "https://deswear.github.io/sihirli-makine/og.png",
-   "inLanguage": "tr",
+   "inLanguage": ["tr", "en"],
    "genre": [
     "Bulmaca",
     "Eğitici",
@@ -67,7 +67,7 @@
    "name": "Sihirli Makine: örüntü ve tersine düşünme bulmacası",
    "description": "Çocuklar makineyi dener, gizli kuralı fark eder ve sandığı açmak için kuralı tersine çevirir.",
    "url": "https://deswear.github.io/sihirli-makine/",
-   "inLanguage": "tr",
+   "inLanguage": ["tr", "en"],
    "learningResourceType": "Oyun tabanlı etkinlik",
    "educationalLevel": "İlkokul",
    "typicalAgeRange": "7-12",
@@ -115,15 +115,20 @@ header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .mascot{font-size:44px;animation:bob 2.2s ease-in-out infinite}
 h1{margin:0;font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-height:1.1}
 .sub{color:#fff;opacity:.95;font-size:14px}
-.top-r{margin-left:auto;display:flex;gap:6px;align-items:center}
-.pill{background:#fff;border-radius:999px;padding:8px 12px;font-weight:700;font-size:16px;box-shadow:0 3px 0 rgba(0,0,0,.15);white-space:nowrap}
-.snd{background:#fff;border:0;border-radius:999px;width:46px;height:46px;font-size:22px;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+.top-r{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill{background:#fff;border-radius:999px;padding:8px 11px;font-weight:700;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.15);white-space:nowrap}
+.pill.kombo{background:linear-gradient(#fef08a,#facc15);color:#422006;animation:pulse 1.3s ease-in-out infinite}
+.snd{background:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:21px;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+.lang{background:#fff;border:0;border-radius:999px;height:44px;padding:0 12px;font-weight:700;font-size:13px;color:#64748b;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer;white-space:nowrap;letter-spacing:.3px}
+.lang span.on{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.giris-ust{display:flex;justify-content:flex-end;margin-bottom:4px}
+.giris-ust .lang{background:#eef2ff;height:38px}
 .tabs{display:flex;gap:8px;margin-bottom:10px}
 .tab{flex:1;min-height:50px;border:0;border-radius:16px;background:#ffffffaa;font-weight:700;font-size:14px;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:4px 6px}
 .tab.on{background:#fff;outline:3px solid var(--c2)}
 #seviyeAlani{display:block}
-.packs{display:flex;gap:6px;margin-bottom:8px}
-.pk{flex:1;min-height:44px;border:0;border-radius:14px;background:#ffffff88;font-weight:700;font-size:13px;color:var(--ink);cursor:pointer}
+.packs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pk{flex:1 1 calc(50% - 4px);min-height:42px;border:0;border-radius:14px;background:#ffffff88;font-weight:700;font-size:13px;color:var(--ink);cursor:pointer;padding:4px 6px}
 .pk.on{background:#fff;outline:3px solid var(--c2)}
 .levels{display:flex;gap:8px;margin-bottom:12px}
 .lv{flex:1;min-height:62px;border:0;border-radius:18px;font-weight:700;font-size:18px;color:#fff;cursor:pointer;
@@ -197,12 +202,12 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 .pit.uzgun{animation:tilt 1s ease-in-out 2}
 .pit.uzgun .m-flat{display:block}
 .overlay{position:fixed;inset:0;background:#1e1b4bcc;display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
-.fcard{background:#fff;border-radius:28px;padding:22px;max-width:420px;width:100%;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.fcard{background:#fff;border-radius:28px;padding:22px;max-width:440px;width:100%;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25)}
 .fcard h2{margin:8px 0;font-size:24px}
-.rozetler{display:flex;gap:10px;justify-content:center;margin:14px 0}
-.rozet{flex:1;border-radius:18px;padding:10px 4px;font-weight:700;font-size:13px;background:#f3f4f6;color:#9ca3af;filter:grayscale(1)}
+.rozetler{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.rozet{flex:1 1 calc(25% - 8px);min-width:76px;border-radius:18px;padding:10px 4px;font-weight:700;font-size:12px;background:#f3f4f6;color:#9ca3af;filter:grayscale(1)}
 .rozet.var{background:linear-gradient(#fde68a,#f59e0b);color:#422006;filter:none;animation:pulse 1.4s ease-in-out infinite}
-.rozet b{display:block;font-size:34px}
+.rozet b{display:block;font-size:32px}
 #seo{max-width:760px;margin:6px auto 0;background:var(--card);border-radius:24px;padding:18px 20px;line-height:1.55;font-size:16px;box-shadow:0 6px 0 rgba(0,0,0,.14)}
 #seo h2{font-size:21px;margin:14px 0 6px}#seo h2:first-child{margin-top:0}#seo ol,#seo ul{margin:6px 0;padding-left:22px}#seo li{margin:4px 0}
 @keyframes bob{50%{transform:translateY(-6px)}}
@@ -243,8 +248,8 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (hover:hover) and (pointer:fine){
  .kbd{display:block}
- .big:hover,.key:hover,.tab:hover,.pk:hover,.chip:hover,.snd:hover,.lv:not(.locked):hover{filter:brightness(1.06);transform:translateY(-2px)}
- .big:active,.key:active,.tab:active,.pk:active,.chip:active,.lv:active,.snd:active{transform:translateY(3px);filter:brightness(.98)}
+ .big:hover,.key:hover,.tab:hover,.pk:hover,.chip:hover,.snd:hover,.lang:hover,.lv:not(.locked):hover{filter:brightness(1.06);transform:translateY(-2px)}
+ .big:active,.key:active,.tab:active,.pk:active,.chip:active,.lv:active,.snd:active,.lang:active{transform:translateY(3px);filter:brightness(.98)}
 }
 @media (max-width:899px){
  header{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:6px;align-items:center}
@@ -269,8 +274,8 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
  .tabs{margin-bottom:6px;flex:0 0 auto}.tab{min-height:38px;font-size:14px;border-radius:12px}
  .banner{padding:6px 12px;margin-bottom:6px;font-size:14px;flex:0 0 auto}
  #seviyeAlani{display:flex;gap:10px;align-items:center;margin-bottom:6px;flex:0 0 auto}
- .packs{width:42%;margin:0}.levels{flex:1;margin:0;gap:6px}
- .pk{min-height:40px;font-size:13px}.lv{min-height:42px;font-size:16px;border-radius:12px;gap:0}
+ .packs{width:54%;margin:0;flex-wrap:nowrap}.levels{flex:1;margin:0;gap:6px}
+ .pk{flex:1 1 auto;min-height:40px;font-size:12px;white-space:nowrap}.lv{min-height:42px;font-size:16px;border-radius:12px;gap:0}
  #oyunAlani{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1 1 auto;min-height:0;align-content:start}
  #oyunAlani.yapmod{grid-template-columns:1fr}
  .card{padding:10px 14px;margin-bottom:8px;border-radius:18px}
@@ -303,13 +308,13 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 <div class="wrap">
  <header>
   <div class="mascot" aria-hidden="true">🤖</div>
-  <div><h1>Sihirli Makine</h1><div class="sub">Mia ile sayıların sırrını bul!</div></div>
-  <div class="top-r"><div class="pill" id="seri" title="Günlük seri">🔥 0</div><div class="pill" id="toplam">⭐ 0</div><button class="snd" id="durak" type="button" aria-label="Duraklat">⏸️</button><button class="snd" id="ses" type="button" aria-label="Ses aç kapat" aria-pressed="true">🔊</button></div>
+  <div><h1 id="anaBaslik">Sihirli Makine</h1><div class="sub" id="altBaslik">Mia ile sayıların sırrını bul!</div></div>
+  <div class="top-r"><div class="pill kombo hide" id="kombo" title="Hızlı çözüm kombosu">⚡ 0</div><div class="pill" id="seri" title="Günlük seri">🔥 0</div><div class="pill" id="toplam">⭐ 0</div><button class="lang" id="dil" type="button" aria-label="Dili değiştir (TR | EN)"><span id="dilTr" class="on">TR</span> | <span id="dilEn">EN</span></button><button class="snd" id="durak" type="button" aria-label="Duraklat">⏸️</button><button class="snd" id="ses" type="button" aria-label="Ses aç kapat" aria-pressed="true">🔊</button></div>
  </header>
  <div class="tabs" id="modlar">
-  <button class="tab on" data-mod="seviye">🎮 Seviyeler</button>
-  <button class="tab" data-mod="gunluk">📅 Günün Makinesi</button>
-  <button class="tab" data-mod="yap">🛠️ Kendi Makinen</button>
+  <button class="tab on" data-mod="seviye" id="tabSeviye">🎮 Seviyeler</button>
+  <button class="tab" data-mod="gunluk" id="tabGunluk">📅 Günün Makinesi</button>
+  <button class="tab" data-mod="yap" id="tabYap">🛠️ Kendi Makinen</button>
  </div>
  <div id="banner" class="banner hide"></div>
  <div id="seviyeAlani">
@@ -332,7 +337,7 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     </svg>
     <div class="story" id="hikaye"></div></div></div>
    <div class="card machine">
-    <h2>🎛️ Makine</h2>
+    <h2 id="makineBaslik">🎛️ Makine</h2>
     <div class="mbox" id="mbox">⚙️</div>
     <div class="sw"><div class="slots active" id="girisSlots"></div><input class="kbin" id="kbGiris" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Makineye sayı yaz" value=" "></div><button class="chip kbbtn" type="button" data-kb="giris">⌨️ Sayı Klavyesini Aç</button>
     <div class="msg" id="mMsg">Aşağıdan sayılara dokun, makineye koy!</div>
@@ -345,10 +350,10 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
   </div>
   <div id="kSag">
    <div class="card" id="kSandik">
-    <h2>🎁 Sandık</h2>
-    <div class="label">Sandığın kilidi şu sayıları istiyor (makineden çıkan sayılar):</div>
+    <h2 id="sandikBaslik">🎁 Sandık</h2>
+    <div class="label" id="hedefEtiket">Sandığın kilidi şu sayıları istiyor (makineden çıkan sayılar):</div>
     <div class="slots" id="hedef"></div>
-    <div class="label">Makineye hangi sayıları koymalısın? Buraya yaz:</div>
+    <div class="label" id="tahminEtiket">Makineye hangi sayıları koymalısın? Buraya yaz:</div>
     <div class="sw"><div class="slots" id="tahminSlots"></div><input class="kbin" id="kbTahmin" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Sandık için sayı yaz" value=" "></div><button class="chip kbbtn" type="button" data-kb="tahmin">⌨️ Sayı Klavyesini Aç</button>
     <div class="msg" id="sMsg"></div>
     <div class="row">
@@ -358,32 +363,32 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     <div class="sonrow hide" id="sonRow"><button class="big pay" id="paylasBtn">📤 Paylaş</button><button class="big next" id="sonraki">Sonraki Seviye →</button></div>
    </div>
    <div id="yapAlani" class="card hide">
-    <h2>🛠️ Kendi Makineni Yap</h2>
-    <div class="label">1) Gizli kuralını seç (bu kuralı sadece sen bilirsin):</div>
+    <h2 id="yapBaslik">🛠️ Kendi Makineni Yap</h2>
+    <div class="label" id="yapAdim1">1) Gizli kuralını seç (bu kuralı sadece sen bilirsin):</div>
     <div class="chips" id="kuralChips"></div>
-    <div class="label">2) Sandık kaç sayılı olsun?</div>
+    <div class="label" id="yapAdim2">2) Sandık kaç sayılı olsun?</div>
     <div class="chips" id="boyChips"></div>
-    <div class="label">3) Sandığın gizli sayılarını yaz:</div>
+    <div class="label" id="yapAdim3">3) Sandığın gizli sayılarını yaz:</div>
     <div class="sw"><div class="slots active" id="yapSlots"></div><input class="kbin" id="kbYap" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Gizli sayıları yaz" value=" "></div><button class="chip kbbtn" type="button" data-kb="yap">⌨️ Sayı Klavyesini Aç</button>
     <div class="row"><button class="big del" id="yapSil">⌫ Sil</button><button class="big open" id="yapUret">🔗 Bağlantı Yap</button></div>
     <div id="yapSonuc" class="hide ust10">
-     <div class="label">Bu bağlantıyı arkadaşlarına, ailene veya sınıfa gönder:</div>
+     <div class="label" id="yapGonderEtiket">Bu bağlantıyı arkadaşlarına, ailene veya sınıfa gönder:</div>
      <div class="linkbox" id="yapLink"></div>
      <div class="row ust8"><button class="big run" id="yapKopyala">📋 Kopyala</button><button class="big open" id="yapDene">▶ Dene</button></div>
     </div>
     <div class="msg" id="yMsg"></div>
    </div>
    <div class="card" id="kPad">
-    <h2>🔢 Sayılar</h2>
+    <h2 id="padBaslik">🔢 Sayılar</h2>
     <div class="pad" id="pad"></div>
-    <div class="label not13">Kutuya dokunursan telefonun sayı klavyesi açılır; ya da aşağıdaki düğmelere bas.</div>
-    <div class="kbd">⌨️ Klavye: 0–9 yaz · Backspace sil · Enter çalıştır / aç · Tab kutu değiştir · Esc duraklat</div>
+    <div class="label not13" id="padNot">Kutuya dokunursan telefonun sayı klavyesi açılır; ya da aşağıdaki düğmelere bas.</div>
+    <div class="kbd" id="padKbd">⌨️ Klavye: 0–9 yaz · Backspace sil · Enter çalıştır / aç · Tab kutu değiştir · Esc duraklat</div>
    </div>
   </div>
  </div>
  <div class="card" id="kEbeveyn">
-  <details><summary>👪 Ebeveynler &amp; Öğretmenler için</summary>
-   <div class="par">
+  <details><summary id="ebeveynOzet">👪 Ebeveynler &amp; Öğretmenler için</summary>
+   <div class="par" id="ebeveynTr">
     <p><b>Ne öğretir?</b> Örüntü tanıma, girdi–çıktı ilişkisi, <i>tersine düşünme</i> (sonuçtan başa dönmek) ve toplama–çıkarma. Çocuk makineyi dener, kuralı fark eder, sonra sandığı açmak için kuralı tersine çevirir.</p>
     <p><b>Evde birlikte oynayın:</b></p>
     <ul><li>Cevabı söylemeyin; "Makine 3'ü neye çevirdi? Peki 4'ü?" diye sorun.</li><li>Çocuk kuralı kendi cümlesiyle anlatsın ("her sayıya iki ekliyor").</li><li>Günün Makinesi'ni aile olarak çözüp seriyi birlikte büyütün.</li></ul>
@@ -391,32 +396,60 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     <ul><li>Tahtaya yansıtıp gruba "Sıradaki denemeyi kim seçsin?" oyunu oynatın.</li><li>"Kendi Makineni Yap" ile öğrenciler birbirine gizli kural hazırlayıp bağlantı paylaşsın.</li><li>Kuralı bulan öğrenci, arkadaşının makinesi için ipucu yazsın.</li></ul>
     <p><b>Gizlilik:</b> Oyun çevrimdışı çalışır; reklam, çerez, hesap ya da kişisel veri yoktur. Yıldızlar ve seri yalnızca bu cihazda saklanır. Paylaşım kartı kişisel bilgi içermez; "Kendi Makineni Yap" bağlantısı yalnızca kuralı ve sandık sayılarını taşır.</p>
    </div>
+   <div class="par hide" id="ebeveynEn">
+    <p><b>What does it teach?</b> Pattern recognition, input–output reasoning, <i>reverse thinking</i> (working backwards from the output), and mental arithmetic. Children test the machine, spot the hidden rule, and invert it to unlock the chest.</p>
+    <p><b>Play together at home:</b></p>
+    <ul><li>Don't give away the answer; ask "What did the machine turn 3 into? What about 4?"</li><li>Let your child explain the rule in their own words ("it adds two to every number").</li><li>Solve the Daily Machine together as a family and grow your streak.</li></ul>
+    <p><b>In the classroom:</b></p>
+    <ul><li>Project it on the board and take turns asking "Who wants to pick the next test input?"</li><li>Use Custom Rule Builder so students design secret machines and share puzzle links with classmates.</li><li>Have the student who cracks a rule write a helpful hint for a friend.</li></ul>
+    <p><b>Privacy:</b> Works completely offline; zero ads, cookies, accounts, or personal data collection. Stars, language preference, and streaks stay only on this device. Score cards contain no personal info, and Custom Rule Builder links carry only the rule ID and chest digits.</p>
+   </div>
   </details>
   <button class="big del" id="sifirla" type="button">Kayıtları sıfırla</button>
  </div>
 </div>
 <section id="seo" aria-label="Oyun hakkında">
- <h2>Nasıl Oynanır?</h2>
- <ol>
-  <li><b>Makineyi dene:</b> Sayı düğmelerine dokunarak makineye bir, iki ya da üç sayı koy ve <b>Çalıştır</b>'a bas.</li>
-  <li><b>Ne olduğunu gözle:</b> Makine her sayıyı gizli bir kurala göre değiştirir. Çıkan sayıları makine günlüğünde karşılaştır.</li>
-  <li><b>Kuralı bul:</b> Bir sayıya ne eklendiğini, çıkarıldığını ya da sıranın nasıl değiştiğini fark et.</li>
-  <li><b>Sandığı aç:</b> Sandığın kilidindeki sayıları üretecek girdileri bulup <b>Sandığı Aç</b>'a bas. Az denemeyle açarsan daha çok yıldız kazanırsın.</li>
- </ol>
- <p>Oyunda 16 seviye (Başlangıç, Kaşif, Usta), her gün herkese aynı yeni bulmacayı veren <b>Günün Makinesi</b> ve arkadaşlarına bağlantı olarak gönderebileceğin <b>Kendi Makineni Yap</b> modu var.</p>
- <h2>Hangi Becerileri Geliştirir?</h2>
- <ul>
-  <li><b>Örüntü tanıma:</b> Sayılar arasındaki düzeni ve tekrar eden kuralları görmek.</li>
-  <li><b>Tersine düşünme:</b> Sonuçtan başlangıca geri dönerek çözüm üretmek.</li>
-  <li><b>Toplama ve çıkarma:</b> 0–9 arası sayılarla zihinden işlem yapmak, 9'dan sonra başa dönmeyi (mod 10) sezgisel olarak öğrenmek.</li>
-  <li><b>Deney ve sonuç çıkarma:</b> Önce dene, sonra tahmin et, sonra doğrula.</li>
- </ul>
- <p>Sihirli Makine ücretsizdir, reklam içermez, hesap istemez ve kişisel veri toplamaz. İnternet olmadan da oynanır.</p>
+ <div id="seoTr">
+  <h2>Nasıl Oynanır?</h2>
+  <ol>
+   <li><b>Makineyi dene:</b> Sayı düğmelerine dokunarak makineye bir, iki, üç ya da dört sayı koy ve <b>Çalıştır</b>'a bas.</li>
+   <li><b>Ne olduğunu gözle:</b> Makine her sayıyı gizli bir kurala göre değiştirir. Çıkan sayıları makine günlüğünde karşılaştır.</li>
+   <li><b>Kuralı bul:</b> Bir sayıya ne eklendiğini, çıkarıldığını, aynalandığını ya da sıranın nasıl değiştiğini fark et.</li>
+   <li><b>Sandığı aç:</b> Sandığın kilidindeki sayıları üretecek girdileri bulup <b>Sandığı Aç</b>'a bas. Az denemeyle hatasız açarsan daha çok yıldız ve <b>⚡ Hızlı Çözüm &amp; Seri Kombo</b> rozeti kazanırsın.</li>
+  </ol>
+  <p>Oyunda 20 seviye (Başlangıç, Kaşif, Usta, Kuantum Ustası), her gün herkese aynı yeni bulmacayı veren <b>Günün Makinesi</b> ve arkadaşlarına bağlantı olarak gönderebileceğin <b>Kendi Makineni Yap</b> modu var.</p>
+  <h2>Hangi Becerileri Geliştirir?</h2>
+  <ul>
+   <li><b>Örüntü tanıma:</b> Sayılar arasındaki düzeni ve tekrar eden kuralları görmek.</li>
+   <li><b>Tersine düşünme:</b> Sonuçtan başlangıca geri dönerek çözüm üretmek.</li>
+   <li><b>Toplama ve çıkarma:</b> 0–9 arası sayılarla zihinden işlem yapmak, 9'dan sonra başa dönmeyi (mod 10) ve 9'a tümleyeni sezgisel olarak öğrenmek.</li>
+   <li><b>Deney ve sonuç çıkarma:</b> Önce dene, sonra tahmin et, sonra doğrula.</li>
+  </ul>
+  <p>Sihirli Makine ücretsizdir, reklam içermez, hesap istemez ve kişisel veri toplamaz. İnternet olmadan da oynanır.</p>
+ </div>
+ <div id="seoEn" class="hide">
+  <h2>How to Play?</h2>
+  <ol>
+   <li><b>Test the machine:</b> Tap the number buttons to feed one to four digits into the machine and press <b>Run</b>.</li>
+   <li><b>Observe what happens:</b> The machine transforms your digits using a secret rule. Compare inputs and outputs in the machine log.</li>
+   <li><b>Spot the rule:</b> Notice what is added, subtracted, mirrored, or shifted in order.</li>
+   <li><b>Open the chest:</b> Enter the input digits that will produce the chest lock's target numbers and press <b>Open Chest</b>. Solve it cleanly in few runs to earn 3 stars plus <b>⚡ Quick Solve &amp; Combo</b> badges!</li>
+  </ol>
+  <p>The game features 20 levels across four tiers (Starter, Explorer, Master, Quantum Master), a <b>Daily Machine</b> puzzle shared by everyone each day, and a <b>Custom Rule Builder</b> mode to craft and share puzzle links with friends.</p>
+  <h2>Skills Developed</h2>
+  <ul>
+   <li><b>Pattern recognition:</b> Spotting mathematical structure and repeating transformations.</li>
+   <li><b>Reverse thinking:</b> Working backwards from target outputs to deduce the inputs.</li>
+   <li><b>Mental arithmetic:</b> Practicing 0–9 addition, subtraction, wrap-around (mod 10), and 9's complement intuitively.</li>
+   <li><b>Scientific inquiry:</b> Experiment, form a hypothesis, and verify.</li>
+  </ul>
+  <p>Magic Machine is 100% free, ad-free, requires no account, collects no personal data, and plays offline anytime.</p>
+ </div>
 </section>
 <div id="final" class="overlay hide" role="dialog" aria-modal="true" aria-label="Tebrikler">
  <div class="fcard">
   <div class="kutlama">🎉🤖🎉</div>
-  <h2>Tebrikler, Usta Kaşif!</h2>
+  <h2 id="fBaslik">Tebrikler, Usta Kaşif!</h2>
   <div id="fMetin">Bütün makineleri çözdün!</div>
   <div class="rozetler" id="rozetler"></div>
   <div id="fYildiz" class="yildizToplam"></div>
@@ -425,8 +458,8 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 </div>
 <div id="paylas" class="overlay hide" role="dialog" aria-modal="true" aria-label="Sonucu paylaş">
  <div class="fcard">
-  <h2>📤 Sonuç kartın</h2>
-  <div class="label">Kartta kişisel bilgi yok; yalnızca sonucun ve oyun bağlantısı var.</div>
+  <h2 id="pBaslik">📤 Sonuç kartın</h2>
+  <div class="label" id="pNot">Kartta kişisel bilgi yok; yalnızca sonucun ve oyun bağlantısı var.</div>
   <div class="cardpre" id="pMetin"></div>
   <div class="msg" id="pMsg"></div>
   <button class="big pay paySistem" id="pSistem" type="button" hidden>📲 Paylaş Menüsünü Aç</button>
@@ -437,8 +470,8 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 <div id="duraklat" class="overlay hide" role="dialog" aria-modal="true" aria-label="Duraklatıldı">
  <div class="fcard">
   <div class="kutlama" aria-hidden="true">⏸️</div>
-  <h2>Duraklatıldı</h2>
-  <p class="giris-alt">Mia bekliyor. Hazır olunca devam et.</p>
+  <h2 id="durakBaslik">Duraklatıldı</h2>
+  <p class="giris-alt" id="durakAlt">Mia bekliyor. Hazır olunca devam et.</p>
   <button class="big open" id="devam" type="button">▶ Devam</button>
   <button class="big hint ust8" id="durakSes" type="button">🔊 Ses açık</button>
   <button class="big del ust8" id="durakBastan" type="button">🔁 Bu bulmacayı baştan</button>
@@ -446,6 +479,7 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 </div>
 <div id="girisEkrani" class="overlay giris-ekran" role="dialog" aria-modal="true" aria-label="Sihirli Makine">
  <div class="fcard giris-kart">
+  <div class="giris-ust"><button class="lang" id="girisDil" type="button" aria-label="Dili değiştir (TR | EN)"><span id="gDilTr" class="on">TR</span> | <span id="gDilEn">EN</span></button></div>
   <svg class="pit giris-pit" viewBox="0 0 100 100" aria-hidden="true">
    <g class="ant"><line x1="50" y1="8" x2="50" y2="24" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="#f472b6"/></g>
    <rect x="16" y="22" width="68" height="54" rx="18" fill="#e0e7ff" stroke="#6366f1" stroke-width="4"/>
@@ -457,8 +491,8 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
    <path class="m-flat" d="M40 66 Q50 61 60 66" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
    <rect x="30" y="78" width="40" height="15" rx="8" fill="#a5b4fc"/>
   </svg>
-  <h2>Sihirli Makine</h2>
-  <p class="giris-alt">Mia ile sayıların sırrını bul!</p>
+  <h2 id="girisBaslik">Sihirli Makine</h2>
+  <p class="giris-alt" id="girisAlt">Mia ile sayıların sırrını bul!</p>
   <div class="yukleniyor" id="yukleniyor" aria-hidden="true"><span></span></div>
   <p id="girisOzet" class="giris-ozet">Yükleniyor…</p>
   <button class="big open ust8" id="girisOyna" type="button" disabled>Yükleniyor…</button>
@@ -476,44 +510,466 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
   function rev(a) { return a.slice().reverse(); }
   var parityF = function (d) { return d % 2 === 0 ? d + 2 : d - 1; };
 
+  function normalizeLang(raw) {
+    return typeof raw === 'string' && raw.toLowerCase().replace(/^\s+|\s+$/g, '') === 'en' ? 'en' : 'tr';
+  }
+  function detectLang(search, stored) {
+    var m = /(?:^|[?&])lang=([^&#]*)/i.exec(typeof search === 'string' ? search : '');
+    if (m && m[1]) {
+      var q = '';
+      try { q = decodeURIComponent(m[1]).toLowerCase().replace(/^\s+|\s+$/g, ''); } catch (e) { q = String(m[1]).toLowerCase(); }
+      if (q === 'en' || q === 'tr') return q;
+    }
+    if (typeof stored === 'string') {
+      var s = stored.toLowerCase().replace(/^\s+|\s+$/g, '');
+      if (s === 'en' || s === 'tr') return s;
+    }
+    return 'tr';
+  }
+
   var RULES = {
-    same:     { name: 'Aynı',           fn: function (a) { return mp(a, function (d) { return d; }); }, hint: 'Makine sayıyı hiç değiştirmez: ne koyarsan aynısı çıkar.', story: 'Merhaba! Ben Mia. Bu makine sayıları gizli bir kurala göre değiştirir. Birkaç sayı dene, ne olduğunu gör!' },
-    add2:     { name: 'Artı İki',       fn: function (a) { return mp(a, function (d) { return d + 2; }); }, hint: 'Makine her sayıya 2 ekler. 9 koyarsan 1 çıkar (10 olmaz, başa döner).', story: 'Bu makine biraz yaramaz! Koyduğun sayıya bir şey ekliyor. Kaç ekliyor, bulabilir misin?' },
-    sub1:     { name: 'Eksi Bir',       fn: function (a) { return mp(a, function (d) { return d - 1; }); }, hint: 'Makine her sayıdan 1 çıkarır. 0 koyarsan 9 çıkar (başa döner).', story: 'Bu makine sayıları küçültüyor! Denemelerle kuralı yakala, sonra sandığı aç.' },
-    pos:      { name: 'Sıra Makinesi',  fn: function (a) { return mp(a, function (d, i) { return d + i; }); }, hint: 'Birinci sıraya +0, ikinciye +1, üçüncüye +2 (dördüncüye +3) ekler.', story: 'Dikkat! Bu makine sayının kaçıncı sırada olduğuna bakıyor. Aynı sayıyı farklı sıralara koyup dene!' },
-    mix:      { name: 'Karışık',        fn: function (a) { return mp(a, function (d, i) { return d + 3 - i; }); }, hint: 'Her sayıya 3 ekler, sonra sırasını çıkarır (1. sıra 0, 2. sıra 1, 3. sıra 2).', story: 'İçinde iki kural birden var. Sabırlı ol, sen yaparsın!' },
-    double:   { name: 'İki Katı',       fn: function (a) { return mp(a, function (d) { return d * 2; }); }, hint: 'Makine sayıyı 2 ile çarpar. 10 olursa sadece son rakam kalır (7 koyarsan 14 → 4).', story: 'Bu makine sayıları büyütüyor! Ama 9’dan sonra başa dönüyor. Hangi sayılar aynı çıkıyor?' },
-    parity:   { name: 'Tek / Çift',     fn: function (a) { return mp(a, parityF); }, hint: 'Çift sayıya 2 ekler, tek sayıdan 1 çıkarır.', story: 'Bu makine tek ve çift sayılara farklı davranıyor. Önce 2 ve 3’ü dene!' },
-    alt:      { name: 'Artı Eksi',      fn: function (a) { return mp(a, function (d, i) { return d + (i % 2 === 0 ? 1 : -1); }); }, hint: 'Birinci sıraya +1, ikinciye −1, üçüncüye +1, dördüncüye −1.', story: 'Bu makine bir ekliyor, bir çıkarıyor, sırayla! Aynı sayıyı iki sıraya koy bak.' },
-    rotate:   { name: 'Kaydır',         fn: function (a) { return rotate(a); }, hint: 'Sayılar sola kayar: ilk sayı en sona gider.', story: 'Bu makine sayıları değiştirmiyor, yerlerini değiştiriyor! Kim nereye gidiyor?' },
-    dblpos:   { name: 'Katı ve Sıra',   fn: function (a) { return mp(a, function (d, i) { return d * 2 + i; }); }, hint: 'Her sayıyı 2 ile çarpar, sonra sırasını ekler.', story: 'İki kural bir arada: büyütme ve sıra. Tek sayıyla başlayıp yavaş yavaş keşfet!' },
-    reverse:  { name: 'Ters Makine',    fn: function (a) { return rev(a); }, hint: 'Sayıların sırasını tersine çevirir: son sayı başa gelir.', story: 'Usta seviyesine hoş geldin! Bu makine sayıları tersine çeviriyor. Sandık sayısı artık dört!' },
-    revadd:   { name: 'Ters ve Bir',    fn: function (a) { return mp(rev(a), function (d) { return d + 1; }); }, hint: 'Sırayı ters çevirir, sonra her sayıya 1 ekler.', story: 'Ters çevir ve bir ekle. Önce sırayı, sonra sayıyı düşün!' },
-    rotadd:   { name: 'Kaydır ve İki',  fn: function (a) { return mp(rotate(a), function (d) { return d + 2; }); }, hint: 'Sayılar sola kayar, sonra her sayıya 2 eklenir.', story: 'Kaydırma ve toplama birlikte. Bir sayıyı takip et, nereye gidiyor?' },
-    parityrev:{ name: 'Tek Çift Ters',  fn: function (a) { return rev(mp(a, parityF)); }, hint: 'Çift sayıya 2 ekler, tek sayıdan 1 çıkarır, sonra sırayı ters çevirir.', story: 'Üç adımlı bir makine! Adımları tek tek bulmaya çalış.' },
-    dblrot:   { name: 'Katla ve Kaydır',fn: function (a) { return rotate(mp(a, function (d) { return d * 2; })); }, hint: 'Her sayıyı 2 ile çarpar, sonra sayıları sola kaydırır.', story: 'Önce büyütüyor, sonra kaydırıyor. Neredeyse bir sihirbaz!' },
-    mixrev:   { name: 'Büyük Karışık',  fn: function (a) { return rev(mp(a, function (d, i) { return d + 3 - i; })); }, hint: 'Her sayıya 3 ekler, sırasını çıkarır, sonra sırayı ters çevirir.', story: 'Son makine! Üç kural bir arada. Sen bir usta kaşifsin!' }
+    same: {
+      name: 'Aynı', enName: 'Same',
+      fn: function (a) { return mp(a, function (d) { return d; }); },
+      hint: 'Makine sayıyı hiç değiştirmez: ne koyarsan aynısı çıkar.',
+      enHint: 'The machine keeps every digit unchanged: whatever goes in comes right out.',
+      story: 'Merhaba! Ben Mia. Bu makine sayıları gizli bir kurala göre değiştirir. Birkaç sayı dene, ne olduğunu gör!',
+      enStory: 'Hi! I am Mia. This machine transforms numbers using a secret rule. Feed a few numbers and watch what happens!'
+    },
+    add2: {
+      name: 'Artı İki', enName: 'Plus Two',
+      fn: function (a) { return mp(a, function (d) { return d + 2; }); },
+      hint: 'Makine her sayıya 2 ekler. 9 koyarsan 1 çıkar (10 olmaz, başa döner).',
+      enHint: 'Adds 2 to every digit. Putting 9 gives 1 (it wraps around after 9).',
+      story: 'Bu makine biraz yaramaz! Koyduğun sayıya bir şey ekliyor. Kaç ekliyor, bulabilir misin?',
+      enStory: 'This machine is a bit playful! It adds something to every digit you feed in. Can you spot how much?'
+    },
+    sub1: {
+      name: 'Eksi Bir', enName: 'Minus One',
+      fn: function (a) { return mp(a, function (d) { return d - 1; }); },
+      hint: 'Makine her sayıdan 1 çıkarır. 0 koyarsan 9 çıkar (başa döner).',
+      enHint: 'Subtracts 1 from every digit. Putting 0 gives 9 (it wraps around).',
+      story: 'Bu makine sayıları küçültüyor! Denemelerle kuralı yakala, sonra sandığı aç.',
+      enStory: 'This machine makes digits smaller! Test a few inputs to catch the rule, then open the chest.'
+    },
+    pos: {
+      name: 'Sıra Makinesi', enName: 'Slot Order',
+      fn: function (a) { return mp(a, function (d, i) { return d + i; }); },
+      hint: 'Birinci sıraya +0, ikinciye +1, üçüncüye +2 (dördüncüye +3) ekler.',
+      enHint: 'Adds +0 to slot 1, +1 to slot 2, +2 to slot 3 (and +3 to slot 4).',
+      story: 'Dikkat! Bu makine sayının kaçıncı sırada olduğuna bakıyor. Aynı sayıyı farklı sıralara koyup dene!',
+      enStory: 'Heads up! This machine cares about which slot a digit sits in. Try putting the same digit in every slot!'
+    },
+    mix: {
+      name: 'Karışık', enName: 'Mix Up',
+      fn: function (a) { return mp(a, function (d, i) { return d + 3 - i; }); },
+      hint: 'Her sayıya 3 ekler, sonra sırasını çıkarır (1. sıra 0, 2. sıra 1, 3. sıra 2).',
+      enHint: 'Adds 3 to each digit, then subtracts its slot index (0 for 1st, 1 for 2nd, 2 for 3rd).',
+      story: 'İçinde iki kural birden var. Sabırlı ol, sen yaparsın!',
+      enStory: 'Two rules are working together inside! Take your time, you can crack this!'
+    },
+    double: {
+      name: 'İki Katı', enName: 'Double Up',
+      fn: function (a) { return mp(a, function (d) { return d * 2; }); },
+      hint: 'Makine sayıyı 2 ile çarpar. 10 olursa sadece son rakam kalır (7 koyarsan 14 → 4).',
+      enHint: 'Multiplies each digit by 2 and keeps the ones digit (7 becomes 14 → 4).',
+      story: 'Bu makine sayıları büyütüyor! Ama 9’dan sonra başa dönüyor. Hangi sayılar aynı çıkıyor?',
+      enStory: 'This machine scales numbers up and wraps past 9! Which digits produce the same output?'
+    },
+    parity: {
+      name: 'Tek / Çift', enName: 'Odd / Even',
+      fn: function (a) { return mp(a, parityF); },
+      hint: 'Çift sayıya 2 ekler, tek sayıdan 1 çıkarır.',
+      enHint: 'Adds 2 to even digits and subtracts 1 from odd digits.',
+      story: 'Bu makine tek ve çift sayılara farklı davranıyor. Önce 2 ve 3’ü dene!',
+      enStory: 'This machine treats odd and even digits differently. Try testing 2 and 3 first!'
+    },
+    alt: {
+      name: 'Artı Eksi', enName: 'Plus Minus',
+      fn: function (a) { return mp(a, function (d, i) { return d + (i % 2 === 0 ? 1 : -1); }); },
+      hint: 'Birinci sıraya +1, ikinciye −1, üçüncüye +1, dördüncüye −1.',
+      enHint: 'Alternates by slot: +1 to 1st, −1 to 2nd, +1 to 3rd, −1 to 4th.',
+      story: 'Bu makine bir ekliyor, bir çıkarıyor, sırayla! Aynı sayıyı iki sıraya koy bak.',
+      enStory: 'It adds one, then subtracts one, alternating by slot! Put the same digit in two slots to see.'
+    },
+    rotate: {
+      name: 'Kaydır', enName: 'Shift Left',
+      fn: function (a) { return rotate(a); },
+      hint: 'Sayılar sola kayar: ilk sayı en sona gider.',
+      enHint: 'Digits shift left: the first digit wraps around to the very end.',
+      story: 'Bu makine sayıları değiştirmiyor, yerlerini değiştiriyor! Kim nereye gidiyor?',
+      enStory: 'This machine keeps the digits intact, it just moves their positions! Who goes where?'
+    },
+    dblpos: {
+      name: 'Katı ve Sıra', enName: 'Double & Order',
+      fn: function (a) { return mp(a, function (d, i) { return d * 2 + i; }); },
+      hint: 'Her sayıyı 2 ile çarpar, sonra sırasını ekler.',
+      enHint: 'Doubles each digit first, then adds its slot index (+0, +1, +2...).',
+      story: 'İki kural bir arada: büyütme ve sıra. Tek sayıyla başlayıp yavaş yavaş keşfet!',
+      enStory: 'Two rules combined: doubling and slot position. Start with one digit and explore step by step!'
+    },
+    reverse: {
+      name: 'Ters Makine', enName: 'Reverse',
+      fn: function (a) { return rev(a); },
+      hint: 'Sayıların sırasını tersine çevirir: son sayı başa gelir.',
+      enHint: 'Reverses the order of digits: the last digit jumps to the front.',
+      story: 'Usta seviyesine hoş geldin! Bu makine sayıları tersine çeviriyor. Sandık sayısı artık dört!',
+      enStory: 'Welcome to Master tier! This machine flips the order backwards, and the chest now holds four digits!'
+    },
+    revadd: {
+      name: 'Ters ve Bir', enName: 'Reverse & One',
+      fn: function (a) { return mp(rev(a), function (d) { return d + 1; }); },
+      hint: 'Sırayı ters çevirir, sonra her sayıya 1 ekler.',
+      enHint: 'Reverses the digit order first, then adds 1 to every digit.',
+      story: 'Ters çevir ve bir ekle. Önce sırayı, sonra sayıyı düşün!',
+      enStory: 'Flip and add one! Think about the order first, then the value.'
+    },
+    rotadd: {
+      name: 'Kaydır ve İki', enName: 'Shift & Two',
+      fn: function (a) { return mp(rotate(a), function (d) { return d + 2; }); },
+      hint: 'Sayılar sola kayar, sonra her sayıya 2 eklenir.',
+      enHint: 'Shifts all digits left first, then adds 2 to every digit.',
+      story: 'Kaydırma ve toplama birlikte. Bir sayıyı takip et, nereye gidiyor?',
+      enStory: 'Shifting and adding together! Follow a single digit to see where it lands.'
+    },
+    parityrev: {
+      name: 'Tek Çift Ters', enName: 'Odd Even Flip',
+      fn: function (a) { return rev(mp(a, parityF)); },
+      hint: 'Çift sayıya 2 ekler, tek sayıdan 1 çıkarır, sonra sırayı ters çevirir.',
+      enHint: 'Adds 2 to even digits, subtracts 1 from odd digits, then reverses the order.',
+      story: 'Üç adımlı bir makine! Adımları tek tek bulmaya çalış.',
+      enStory: 'A three-step puzzle machine! Uncover each step one by one.'
+    },
+    dblrot: {
+      name: 'Katla ve Kaydır', enName: 'Double & Shift',
+      fn: function (a) { return rotate(mp(a, function (d) { return d * 2; })); },
+      hint: 'Her sayıyı 2 ile çarpar, sonra sayıları sola kaydırır.',
+      enHint: 'Doubles every digit first, then shifts the digits to the left.',
+      story: 'Önce büyütüyor, sonra kaydırıyor. Neredeyse bir sihirbaz!',
+      enStory: 'First it doubles, then it shifts left. Almost like a stage magician!'
+    },
+    mixrev: {
+      name: 'Büyük Karışık', enName: 'Grand Mix',
+      fn: function (a) { return rev(mp(a, function (d, i) { return d + 3 - i; })); },
+      hint: 'Her sayıya 3 ekler, sırasını çıkarır, sonra sırayı ters çevirir.',
+      enHint: 'Adds 3 to each digit, subtracts its original slot index, then reverses the order.',
+      story: 'Usta paketinin zirvesi! Üç kural bir arada. Kuantum kapısı açılmak üzere!',
+      enStory: 'Peak of the Master pack! Three rules in harmony — the Quantum gate awaits!'
+    },
+    qmirror: {
+      name: 'Kuantum Ayna', enName: 'Quantum Mirror',
+      fn: function (a) { return mp(a, function (d) { return 9 - d; }); },
+      hint: 'Her sayıyı 9’dan çıkarır (0↔9, 1↔8, 2↔7, 3↔6, 4↔5).',
+      enHint: 'Subtracts each digit from 9 (0↔9, 1↔8, 2↔7, 3↔6, 4↔5).',
+      story: 'Kuantum Ustası paketine hoş geldin! Bu ayna makinesi her sayıyı 9’a tamamlayan kuantum ikizine çeviriyor.',
+      enStory: 'Welcome to Quantum Master! This mirror machine flips every digit into its 9-complement quantum twin.'
+    },
+    qchain: {
+      name: 'Dalga Zinciri', enName: 'Wave Chain',
+      fn: function (a) { return mp(a, function (d, i) { return i === 0 ? d + 1 : d + a[i - 1]; }); },
+      hint: 'İlk sayıya 1 ekler; sonraki her sayıya hemen solundaki giriş sayısını ekler.',
+      enHint: 'Adds 1 to the first digit, then adds the previous input digit to each following digit.',
+      story: 'Sayılar birbirine kuantum dalgasıyla bağlandı! Soldaki giriş sayısı bir sağdakini etkiliyor.',
+      enStory: 'Digits are linked in a quantum wave! Each input digit ripples forward into its right neighbor.'
+    },
+    qspin: {
+      name: 'Kuantum Spin', enName: 'Quantum Spin',
+      fn: function (a) { return rev(mp(a, function (d) { return 9 - d; })); },
+      hint: 'Her sayıyı 9’dan çıkarır, sonra tüm sırayı tersine çevirir.',
+      enHint: 'Subtracts each digit from 9, then reverses the entire sequence.',
+      story: 'Ayna ve dönüş bir arada! Sayılar hem 9’a tamamlanıyor hem de baş aşağı dönüyor.',
+      enStory: 'Mirror symmetry and spin together! Digits flip to their 9-complement and reverse order.'
+    },
+    qsuper: {
+      name: 'Süperpozisyon', enName: 'Superposition',
+      fn: function (a) { return mp(rotate(a), function (d, i) { return (9 - d) + i; }); },
+      hint: 'Sayıları sola kaydırır, her birini 9’dan çıkarır ve yeni sırasını (+0, +1, +2, +3) ekler.',
+      enHint: 'Shifts digits left, subtracts each from 9, and adds its new slot index (+0, +1, +2, +3).',
+      story: 'Son Kuantum Makinesi! Kaydırma, kuantum ayna ve sıra kuralı süperpozisyonda birleşti!',
+      enStory: 'The Final Quantum Machine! Shift, quantum mirror, and slot order unite in superposition!'
+    }
   };
   var PAKETLER = [
-    { id: 'baslangic', name: '🌱 Başlangıç', rozet: '🌱', n: 3, kurallar: ['same', 'add2', 'sub1', 'pos', 'mix'], renk: [['#38bdf8', '#6366f1'], ['#4ade80', '#0d9488'], ['#fb923c', '#dc2626'], ['#c084fc', '#7c3aed'], ['#f472b6', '#f59e0b']] },
-    { id: 'kasif', name: '🧭 Kaşif', rozet: '🧭', n: 3, kurallar: ['double', 'parity', 'alt', 'rotate', 'dblpos'], renk: [['#22d3ee', '#2563eb'], ['#a3e635', '#16a34a'], ['#fbbf24', '#ea580c'], ['#f472b6', '#9333ea'], ['#2dd4bf', '#4f46e5']] },
-    { id: 'usta', name: '🏆 Usta', rozet: '🏆', n: 4, kurallar: ['reverse', 'revadd', 'rotadd', 'parityrev', 'dblrot', 'mixrev'], renk: [['#818cf8', '#1e1b4b'], ['#f87171', '#7f1d1d'], ['#34d399', '#064e3b'], ['#fb7185', '#4c0519'], ['#fbbf24', '#78350f'], ['#e879f9', '#1e1b4b']] }
+    { id: 'baslangic', name: '🌱 Başlangıç', enName: '🌱 Starter', rozet: '🌱', n: 3, kurallar: ['same', 'add2', 'sub1', 'pos', 'mix'], renk: [['#38bdf8', '#6366f1'], ['#4ade80', '#0d9488'], ['#fb923c', '#dc2626'], ['#c084fc', '#7c3aed'], ['#f472b6', '#f59e0b']] },
+    { id: 'kasif', name: '🧭 Kaşif', enName: '🧭 Explorer', rozet: '🧭', n: 3, kurallar: ['double', 'parity', 'alt', 'rotate', 'dblpos'], renk: [['#22d3ee', '#2563eb'], ['#a3e635', '#16a34a'], ['#fbbf24', '#ea580c'], ['#f472b6', '#9333ea'], ['#2dd4bf', '#4f46e5']] },
+    { id: 'usta', name: '🏆 Usta', enName: '🏆 Master', rozet: '🏆', n: 4, kurallar: ['reverse', 'revadd', 'rotadd', 'parityrev', 'dblrot', 'mixrev'], renk: [['#818cf8', '#1e1b4b'], ['#f87171', '#7f1d1d'], ['#34d399', '#064e3b'], ['#fb7185', '#4c0519'], ['#fbbf24', '#78350f'], ['#e879f9', '#1e1b4b']] },
+    { id: 'kuantum', name: '⚛️ Kuantum Ustası', enName: '⚛️ Quantum Master', rozet: '⚛️', n: 4, kurallar: ['qmirror', 'qchain', 'qspin', 'qsuper'], renk: [['#06b6d4', '#1d4ed8'], ['#a855f7', '#4c1d95'], ['#14b8a6', '#0f172a'], ['#f43f5e', '#312e81']] }
   ];
+
+  var I18N = {
+    tr: {
+      pageTitle: 'Sihirli Makine — Çocuklar İçin Ücretsiz Matematik ve Örüntü Oyunu',
+      metaDesc: 'Mia ile sayıların sırrını bul! 7–12 yaş için ücretsiz, reklamsız ve çevrimdışı çalışan örüntü bulmaca oyunu: 20 seviye, Günün Makinesi ve kendi makineni yap.',
+      appName: 'Sihirli Makine',
+      appSub: 'Mia ile sayıların sırrını bul!',
+      streakTitle: 'Günlük seri',
+      comboTitle: 'Hızlı çözüm kombosu',
+      langAria: 'Dili İngilizce yap (TR | EN)',
+      pauseAria: 'Duraklat',
+      soundAria: 'Ses aç kapat',
+      tabLevels: '🎮 Seviyeler',
+      tabDaily: '📅 Günün Makinesi',
+      tabCustom: '🛠️ Kendi Makinen',
+      dailyPrefix: '📅 Günün Makinesi: ',
+      customName: 'Arkadaşımın Makinesi',
+      customStory: 'Bir arkadaşın bu makineyi senin için yaptı! Kuralı bul, sandığı aç.',
+      machineTitle: '🎛️ Makine',
+      kbMachineAria: 'Makineye sayı yaz',
+      kbChestAria: 'Sandık için sayı yaz',
+      kbCustomAria: 'Gizli sayıları yaz',
+      openPadBtn: '⌨️ Sayı Klavyesini Aç',
+      tapToFeed: 'Aşağıdan sayılara dokun, makineye koy!',
+      feedFirst: 'Önce makineye bir sayı koy!',
+      machineDid: '✨ Makine bunu yaptı! Ne fark ettin?',
+      boxesFull: 'Kutular doldu! Sil ya da devam et.',
+      delBtn: '⌫ Sil',
+      runBtn: '▶ Çalıştır',
+      chestTitle: '🎁 Sandık',
+      targetLabel: 'Sandığın kilidi şu sayıları istiyor (makineden çıkan sayılar):',
+      guessLabel: 'Makineye hangi sayıları koymalısın? Buraya yaz:',
+      hintCost: '💡 İpucu (−1 ⭐)',
+      hintFree: '💡 İpucu',
+      noStarsHint: '⭐ İpucu için yıldızın yok. Önce bir sandık aç!',
+      openChestBtn: '🔓 Sandığı Aç',
+      shareBtn: '📤 Paylaş',
+      nextLevelBtn: 'Sonraki Seviye →',
+      finalBtn: '🏆 Final',
+      goLevelsBtn: '🎮 Seviyelere Git →',
+      lockedMsg: '🔒 Önce önceki sandığı aç!',
+      needDigits: function (n) { return 'Sandık için ' + n + ' sayı yaz!'; },
+      customTitle: '🛠️ Kendi Makineni Yap',
+      customStep1: '1) Gizli kuralını seç (bu kuralı sadece sen bilirsin):',
+      customStep2: '2) Sandık kaç sayılı olsun?',
+      digitsChip: function (n) { return n + ' sayı'; },
+      customStep3: '3) Sandığın gizli sayılarını yaz:',
+      createLinkBtn: '🔗 Bağlantı Yap',
+      sendLinkLabel: 'Bu bağlantıyı arkadaşlarına, ailene veya sınıfa gönder:',
+      copyBtn: '📋 Kopyala',
+      tryBtn: '▶ Dene',
+      linkReady: '🎉 Bağlantı hazır!',
+      padTitle: '🔢 Sayılar',
+      digitAria: function (d) { return 'Sayı ' + d; },
+      levelAria: function (id, nm) { return 'Seviye ' + id + ' ' + nm; },
+      padNote: 'Kutuya dokunursan telefonun sayı klavyesi açılır; ya da aşağıdaki düğmelere bas.',
+      padKbd: '⌨️ Klavye: 0–9 yaz · Backspace sil · Enter çalıştır / aç · Tab kutu değiştir · Esc duraklat',
+      parentSummary: '👪 Ebeveynler & Öğretmenler için',
+      resetBtn: 'Kayıtları sıfırla',
+      resetConfirm: 'Tüm yıldızlar, rozetler ve seri silinsin mi?',
+      seoAria: 'Oyun hakkında',
+      finalAria: 'Tebrikler',
+      finalHeading: 'Tebrikler, Usta Kaşif!',
+      finalSub: 'Bütün makineleri çözdün!',
+      totalStars: function (n) { return 'Toplam ⭐ ' + n; },
+      playAgainBtn: '🔁 Baştan oyna',
+      closeBtn: 'Kapat',
+      shareAria: 'Sonucu paylaş',
+      shareHeading: '📤 Sonuç kartın',
+      shareNote: 'Kartta kişisel bilgi yok; yalnızca sonucun ve oyun bağlantısı var.',
+      shareSysBtn: '📲 Paylaş Menüsünü Aç',
+      copyResBtn: '📋 Sonucu Kopyala',
+      waBtn: "💬 WhatsApp'ta Paylaş",
+      sharedOk: '✅ Paylaşıldı!',
+      shareFail: 'Paylaşım açılamadı; kopyala düğmesini dene.',
+      copiedMsg: '📋 Kopyalandı!',
+      copyFallback: 'Otomatik kopyalanamadı: metin seçildi, basılı tutup "Kopyala"yı seç.',
+      pauseDialogAria: 'Duraklatıldı',
+      pauseHeading: 'Duraklatıldı',
+      pauseSub: 'Mia bekliyor. Hazır olunca devam et.',
+      resumeBtn: '▶ Devam',
+      soundOnBtn: '🔊 Ses açık',
+      soundOffBtn: '🔇 Ses kapalı',
+      restartPuzzleBtn: '🔁 Bu bulmacayı baştan',
+      loading: 'Yükleniyor…',
+      playBtn: 'Oyna',
+      continueBtn: 'Devam et',
+      howToBtn: 'Nasıl oynanır?',
+      splashMeta: function (n) { return n + ' seviye · reklamsız · çevrimdışı'; },
+      splashProgress: function (st, cz) { return '⭐ ' + st + ' · ' + cz + ' sandık açıldı'; },
+      badLink: 'Bu bağlantı okunamadı. Seviyelerden devam edebilirsin.',
+      saveLost: 'Kayıt okunamadı. Yeni bir oyun başlıyor.',
+      saveHealed: 'Kaydın bir kısmı düzeltilerek korundu.',
+      dailySolvedBanner: function (s) { return '✅ Bugünkü makineyi çözdün! Seri: 🔥 ' + s + ' · yarın yeni makine var!'; },
+      dailyNewBanner: '📅 Bugünün makinesi bütün oyuncularda aynı. Çöz ve serini büyüt! 🔥',
+      friendBanner: '🎁 Bir arkadaşının yaptığı makineyi oynuyorsun!',
+      badgeEarned: function (nm) { return ' 🏅 ' + nm + ' rozeti kazandın!'; },
+      quickSolveTag: ' ⚡ Hızlı Çözüm!',
+      comboTag: function (c) { return ' 🔥 Kombo x' + c + '!'; },
+      streakSuffix: function (s) { return ' Seri: 🔥 ' + s; },
+      almostPrefix: function (n) { return n > 0 ? 'Neredeyse! ' + n + ' kutu doğru ✅. ' : 'Henüz değil. '; },
+      tryRunFirst: ' Önce makineyi birkaç kez çalıştır!',
+      tryHintBtn: ' İpucu istersen 💡 düğmesine bas.',
+      cheers: ['Süpersin! 🎉', 'Harikasın! 🌟', 'Makineyi çözdün! 🤩', 'Bravo, kaşif! 🧭'],
+      courage: ['Olsun, tekrar dene! 💪', 'Makineyi biraz daha incele 🔍', 'Sen yaparsın, ben inanıyorum! 🤖', 'Her deneme seni yaklaştırır ✨'],
+      shareAllTitle: '🤖 Sihirli Makine — Bütün Makineler',
+      shareAllBody: function (len, tot) { return '🏆 ' + len + ' makinenin hepsini çözdüm! ⭐ ' + tot; },
+      shareDaily: 'Günün Bulmacası',
+      shareFriend: 'Arkadaşımın Makinesi',
+      shareLevel: function (id, nm) { return 'Seviye ' + id + ' · ' + nm; },
+      shareRuns: function (st, k) { return st + ' · ' + k + ' denemede sandığı açtım!'; },
+      shareStreak: function (s) { return '🔥 Seri: ' + s + ' gün'; },
+      shareQuick: '⚡ Hızlı Çözüm',
+      shareCombo: function (c) { return '🔥 Kombo x' + c; }
+    },
+    en: {
+      pageTitle: 'Magic Machine — Free Math & Pattern Puzzle Game for Kids',
+      metaDesc: 'Discover the secret of numbers with Mia! A free, ad-free, offline pattern puzzle game for ages 7–12: 20 levels, Daily Machine, and Custom Rule Builder.',
+      appName: 'Magic Machine',
+      appSub: 'Discover the secret of numbers with Mia!',
+      streakTitle: 'Daily streak',
+      comboTitle: 'Quick solve combo',
+      langAria: 'Switch language to Turkish (TR | EN)',
+      pauseAria: 'Pause',
+      soundAria: 'Toggle sound',
+      tabLevels: '🎮 Levels',
+      tabDaily: '📅 Daily Machine',
+      tabCustom: '🛠️ Custom Builder',
+      dailyPrefix: '📅 Daily Machine: ',
+      customName: "Friend's Machine",
+      customStory: 'A friend built this machine for you! Find the hidden rule and open the chest.',
+      machineTitle: '🎛️ Machine',
+      kbMachineAria: 'Type numbers into machine',
+      kbChestAria: 'Type chest answer numbers',
+      kbCustomAria: 'Type secret digits',
+      openPadBtn: '⌨️ Open Number Pad',
+      tapToFeed: 'Tap numbers below to feed the machine!',
+      feedFirst: 'Put a number into the machine first!',
+      machineDid: '✨ Look what the machine made! What changed?',
+      boxesFull: 'Boxes are full! Delete or continue.',
+      delBtn: '⌫ Delete',
+      runBtn: '▶ Run',
+      chestTitle: '🎁 Chest',
+      targetLabel: 'The chest lock wants these outputs from the machine:',
+      guessLabel: 'Which numbers should go into the machine? Enter here:',
+      hintCost: '💡 Hint (−1 ⭐)',
+      hintFree: '💡 Hint',
+      noStarsHint: '⭐ No stars for a hint yet. Open a chest first!',
+      openChestBtn: '🔓 Open Chest',
+      shareBtn: '📤 Share',
+      nextLevelBtn: 'Next Level →',
+      finalBtn: '🏆 Finale',
+      goLevelsBtn: '🎮 Go to Levels →',
+      lockedMsg: '🔒 Open the previous chest first!',
+      needDigits: function (n) { return 'Enter ' + n + ' digits for the chest!'; },
+      customTitle: '🛠️ Custom Rule Builder',
+      customStep1: '1) Pick a secret rule (only you will know it):',
+      customStep2: '2) How many digits in the chest?',
+      digitsChip: function (n) { return n + ' digits'; },
+      customStep3: '3) Enter the secret chest digits:',
+      createLinkBtn: '🔗 Create Link',
+      sendLinkLabel: 'Share this link with friends, family, or your class:',
+      copyBtn: '📋 Copy',
+      tryBtn: '▶ Try It',
+      linkReady: '🎉 Puzzle link is ready!',
+      padTitle: '🔢 Numbers',
+      digitAria: function (d) { return 'Number ' + d; },
+      levelAria: function (id, nm) { return 'Level ' + id + ' ' + nm; },
+      padNote: 'Tap a box for your phone keypad, or press the number buttons.',
+      padKbd: '⌨️ Keyboard: 0–9 type · Backspace delete · Enter run / open · Tab switch box · Esc pause',
+      parentSummary: '👪 For Parents & Teachers',
+      resetBtn: 'Reset progress',
+      resetConfirm: 'Reset all stars, badges, and daily streak?',
+      seoAria: 'About the game',
+      finalAria: 'Congratulations',
+      finalHeading: 'Congratulations, Master Explorer!',
+      finalSub: 'You solved every machine!',
+      totalStars: function (n) { return 'Total ⭐ ' + n; },
+      playAgainBtn: '🔁 Play again',
+      closeBtn: 'Close',
+      shareAria: 'Share score',
+      shareHeading: '📤 Your score card',
+      shareNote: 'No personal info on this card; only your score and the game link.',
+      shareSysBtn: '📲 Open Share Menu',
+      copyResBtn: '📋 Copy Result',
+      waBtn: '💬 Share on WhatsApp',
+      sharedOk: '✅ Shared!',
+      shareFail: 'Could not open share menu; try Copy instead.',
+      copiedMsg: '📋 Copied!',
+      copyFallback: 'Auto-copy unavailable: text is selected, press Copy.',
+      pauseDialogAria: 'Paused',
+      pauseHeading: 'Paused',
+      pauseSub: 'Mia is waiting. Resume whenever you are ready.',
+      resumeBtn: '▶ Resume',
+      soundOnBtn: '🔊 Sound on',
+      soundOffBtn: '🔇 Sound off',
+      restartPuzzleBtn: '🔁 Restart this puzzle',
+      loading: 'Loading…',
+      playBtn: 'Play',
+      continueBtn: 'Continue',
+      howToBtn: 'How to play?',
+      splashMeta: function (n) { return n + ' levels · ad-free · offline'; },
+      splashProgress: function (st, cz) { return '⭐ ' + st + ' · ' + cz + (cz === 1 ? ' chest opened' : ' chests opened'); },
+      badLink: 'Could not read that puzzle link. You can continue from Levels.',
+      saveLost: 'Could not read saved progress. Starting a fresh game.',
+      saveHealed: 'Part of your saved progress was repaired and kept.',
+      dailySolvedBanner: function (s) { return "✅ Today's machine solved! Streak: 🔥 " + s + ' · a new machine arrives tomorrow!'; },
+      dailyNewBanner: "📅 Today's machine is the same for all players. Solve it and grow your streak! 🔥",
+      friendBanner: "🎁 You are playing a custom machine built by a friend!",
+      badgeEarned: function (nm) { return ' 🏅 You earned the ' + nm + ' badge!'; },
+      quickSolveTag: ' ⚡ Quick Solve!',
+      comboTag: function (c) { return ' 🔥 Combo x' + c + '!'; },
+      streakSuffix: function (s) { return ' Streak: 🔥 ' + s; },
+      almostPrefix: function (n) { return n > 0 ? 'Almost! ' + n + (n === 1 ? ' box is' : ' boxes are') + ' right ✅. ' : 'Not quite yet. '; },
+      tryRunFirst: ' Run the machine a few times first!',
+      tryHintBtn: ' Tap 💡 if you want a hint.',
+      cheers: ['Awesome! 🎉', 'Brilliant! 🌟', 'You cracked the machine! 🤩', 'Bravo, explorer! 🧭'],
+      courage: ['No worries, try again! 💪', 'Test the machine a bit more 🔍', 'You got this, I believe in you! 🤖', 'Every try brings you closer ✨'],
+      shareAllTitle: '🤖 Magic Machine — All Machines',
+      shareAllBody: function (len, tot) { return '🏆 Solved all ' + len + ' machines! ⭐ ' + tot; },
+      shareDaily: 'Daily Machine',
+      shareFriend: "Friend's Machine",
+      shareLevel: function (id, nm) { return 'Level ' + id + ' · ' + nm; },
+      shareRuns: function (st, k) { return st + ' · Opened the chest in ' + k + (k === 1 ? ' run!' : ' runs!'); },
+      shareStreak: function (s) { return '🔥 Streak: ' + s + (s === 1 ? ' day' : ' days'); },
+      shareQuick: '⚡ Quick Solve',
+      shareCombo: function (c) { return '🔥 Combo x' + c; }
+    }
+  };
+
+  function ruleName(rid, lang) {
+    var r = RULES[rid];
+    if (!r) return '';
+    return normalizeLang(lang) === 'en' ? r.enName : r.name;
+  }
+  function ruleHint(rid, lang) {
+    var r = RULES[rid];
+    if (!r) return '';
+    return normalizeLang(lang) === 'en' ? r.enHint : r.hint;
+  }
+  function ruleStory(rid, lang) {
+    var r = RULES[rid];
+    if (!r) return '';
+    return normalizeLang(lang) === 'en' ? r.enStory : r.story;
+  }
+  function packName(pid, lang) {
+    var p = PAKETLER.filter(function (x) { return x.id === pid; })[0];
+    if (!p) return '';
+    return normalizeLang(lang) === 'en' ? p.enName : p.name;
+  }
+
   var LEVELS = [];
   PAKETLER.forEach(function (p) {
     p.kurallar.forEach(function (rid, k) {
       var r = RULES[rid];
-      LEVELS.push({ id: LEVELS.length + 1, pack: p.id, rule: rid, n: p.n, name: r.name, color: p.renk[k], story: r.story, hint: r.hint });
+      LEVELS.push({
+        id: LEVELS.length + 1, pack: p.id, rule: rid, n: p.n,
+        name: r.name, enName: r.enName, color: p.renk[k],
+        story: r.story, enStory: r.enStory, hint: r.hint, enHint: r.enHint
+      });
     });
   });
-  var RULE_IDS = Object.keys(RULES);
   var BOYLAR = [3, 4];
 
-  function customLevel(ruleId, n) {
+  function customLevel(ruleId, n, lang) {
     if (!Object.prototype.hasOwnProperty.call(RULES, ruleId)) throw new RangeError('bilinmeyen kural');
     if (BOYLAR.indexOf(n) < 0) throw new RangeError('boy 3 veya 4 olmalı');
-    var r = RULES[ruleId];
-    return { id: 'ozel', pack: 'ozel', rule: ruleId, n: n, name: r.name, color: ['#fbbf24', '#ef4444'], story: 'Bir arkadaşın bu makineyi senin için yaptı! Kuralı bul, sandığı aç.', hint: r.hint };
+    var lg = normalizeLang(lang), t = I18N[lg];
+    return {
+      id: 'ozel', pack: 'ozel', rule: ruleId, n: n,
+      name: ruleName(ruleId, lg), enName: RULES[ruleId].enName,
+      color: ['#fbbf24', '#ef4444'],
+      story: t.customStory, enStory: I18N.en.customStory,
+      hint: ruleHint(ruleId, lg), enHint: RULES[ruleId].enHint
+    };
   }
   function getLevel(arg) {
     if (arg && typeof arg === 'object' && arg.rule) return arg;
@@ -543,7 +999,17 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     return o.map(function (v, i) { return v === t[i]; });
   }
   function stars(runs) { return runs <= 4 ? 3 : (runs <= 8 ? 2 : 1); }
-  function hintText(level) { return getLevel(level).hint; }
+  function isQuickSolve(runs, wrong, hints) {
+    return typeof runs === 'number' && runs >= 0 && runs <= 3 && (wrong || 0) === 0 && (hints || 0) === 0;
+  }
+  function nextCombo(prev, wrong) {
+    return (wrong || 0) === 0 ? Math.max(0, Math.floor(prev || 0)) + 1 : 0;
+  }
+  function hintText(level, lang) {
+    var L = getLevel(level);
+    if (L && L.rule && RULES[L.rule]) return ruleHint(L.rule, lang);
+    return normalizeLang(lang) === 'en' && L.enHint ? L.enHint : L.hint;
+  }
 
   /* ---- Paket ilerlemesi, rozetler, sonraki seviye ---- */
   function packDone(cozuldu, packId) {
@@ -601,24 +1067,37 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
   /* ---- Paylaşım kartı (kişisel veri içermez) ---- */
   function clampN(x, lo, hi) { x = Math.floor(+x); if (!(x >= lo)) x = lo; return x > hi ? hi : x; }
   function rep(ch, n) { return new Array(n + 1).join(ch); }
-  function shareText(o) {
+  function shareText(o, lang) {
+    var lg = normalizeLang(lang || (o && o.lang));
+    var t = I18N[lg];
+    var appHeader = lg === 'en' ? '🤖 Magic Machine — ' : '🤖 Sihirli Makine — ';
     var url = typeof o.url === 'string' ? o.url.replace(/[\s\u0000-\u001f]/g, '') : '';
     if (!/^(https?:\/\/|file:\/\/)/.test(url)) url = '';
     var lines;
     if (o.tur === 'final') {
-      lines = ['🤖 Sihirli Makine — Bütün Makineler', '🏆 ' + LEVELS.length + ' makinenin hepsini çözdüm! ⭐ ' + clampN(o.toplam, 0, 999)];
+      lines = [t.shareAllTitle, t.shareAllBody(LEVELS.length, clampN(o.toplam, 0, 999))];
     } else {
       var yildiz = clampN(o.yildiz, 1, 3), kosu = clampN(o.kosu, 0, 99), hatali = clampN(o.hatali, 0, 99), baslik;
-      if (o.tur === 'gunluk') baslik = 'Günün Bulmacası';
-      else if (o.tur === 'ozel') baslik = 'Arkadaşımın Makinesi';
-      else { var lv = LEVELS[clampN(o.sira, 1, LEVELS.length) - 1]; baslik = 'Seviye ' + lv.id + ' · ' + lv.name; }
-      lines = ['🤖 Sihirli Makine — ' + baslik, rep('⭐', yildiz) + ' · ' + kosu + ' denemede sandığı açtım!', rep('🟨', Math.min(kosu, 8)) + rep('🟥', Math.min(hatali, 4)) + '🟩'];
-      if (o.tur === 'gunluk' && o.seri > 0) lines.push('🔥 Seri: ' + clampN(o.seri, 1, 9999) + ' gün');
+      if (o.tur === 'gunluk') baslik = t.shareDaily;
+      else if (o.tur === 'ozel') baslik = t.shareFriend;
+      else {
+        var lv = LEVELS[clampN(o.sira, 1, LEVELS.length) - 1];
+        baslik = t.shareLevel(lv.id, ruleName(lv.rule, lg));
+      }
+      lines = [
+        appHeader + baslik,
+        t.shareRuns(rep('⭐', yildiz), kosu),
+        rep('🟨', Math.min(kosu, 8)) + rep('🟥', Math.min(hatali, 4)) + '🟩'
+      ];
+      var badges = [];
+      if (o.hizli) badges.push(t.shareQuick);
+      if (o.kombo && o.kombo >= 2) badges.push(t.shareCombo(clampN(o.kombo, 2, 999)));
+      if (badges.length) lines.push(badges.join(' · '));
+      if (o.tur === 'gunluk' && o.seri > 0) lines.push(t.shareStreak(clampN(o.seri, 1, 9999)));
     }
     if (url) lines.push(url);
     return lines.join('\n');
   }
-
 
   function htmlKacis(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -682,18 +1161,30 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     return decodeCustom(hash) || { hata: true };
   }
 
-  kok.SIHIR = { LEVELS: LEVELS, RULES: RULES, PAKETLER: PAKETLER, newPuzzle: newPuzzle, machine: machine, chestTarget: chestTarget,
-    solve: solve, feedback: feedback, stars: stars, hintText: hintText, customLevel: customLevel,
+  kok.SIHIR = {
+    LEVELS: LEVELS, RULES: RULES, PAKETLER: PAKETLER, I18N: I18N,
+    normalizeLang: normalizeLang, detectLang: detectLang,
+    ruleName: ruleName, ruleHint: ruleHint, ruleStory: ruleStory, packName: packName,
+    newPuzzle: newPuzzle, machine: machine, chestTarget: chestTarget,
+    solve: solve, feedback: feedback, stars: stars, isQuickSolve: isQuickSolve, nextCombo: nextCombo,
+    hintText: hintText, customLevel: customLevel,
     packDone: packDone, nextLevelId: nextLevelId, shareText: shareText,
     dateKey: dateKey, dayBefore: dayBefore, seedOf: seedOf, mulberry: mulberry, dailyPuzzle: dailyPuzzle,
     nextStreak: nextStreak, shownStreak: shownStreak, encodeCustom: encodeCustom, decodeCustom: decodeCustom,
-    htmlKacis: htmlKacis, guvenliRenk: guvenliRenk, bosDurum: bosDurum, kayitTemizle: kayitTemizle, baglantiOku: baglantiOku };
+    htmlKacis: htmlKacis, guvenliRenk: guvenliRenk, bosDurum: bosDurum, kayitTemizle: kayitTemizle, baglantiOku: baglantiOku
+  };
 
   if (typeof document === 'undefined') return;
 
   /* ======================= Arayüz ======================= */
   var $ = function (id) { return document.getElementById(id); };
   var KEY = 'sihir.v2';
+  var LANG_KEY = 'sihir.lang';
+  var kayitliDil = '';
+  try { kayitliDil = localStorage.getItem(LANG_KEY) || ''; } catch (e) { kayitliDil = ''; }
+  var dil = detectLang(typeof location !== 'undefined' ? location.search : '', kayitliDil);
+  try { localStorage.setItem(LANG_KEY, dil); } catch (e) {}
+
   var yuklenen = { durum: bosDurum(), bozuk: false };
   try {
     var ham = localStorage.getItem(KEY);
@@ -706,12 +1197,12 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
   function kaydet() { try { localStorage.setItem(KEY, JSON.stringify(durum)); } catch (e) {} }
   if (kayitBozuk) kaydet();
 
-  var mod = 'seviye', paket = 'baslangic', L, sonSeviye = null, bulmaca, giris = [], tahmin = [], aktif = 'giris', kosu = 0, hatali = 0, ipucuSayisi = 0, sesAcik = durum.ses !== false, ac = null;
+  var mod = 'seviye', paket = 'baslangic', L, sonSeviye = null, bulmaca, giris = [], tahmin = [], aktif = 'giris';
+  var kosu = 0, hatali = 0, ipucuSayisi = 0, kombo = 0, sonHizli = false, sesAcik = durum.ses !== false, ac = null;
   var yap = { kural: 'same', n: 3, sayilar: [] }, yapLink = '', pitT = 0, finalT = 0, sonSonuc = null, sonMetin = '';
+  var bannerTip = '', mMsgTip = 'tap', sonKazanma = null, sonrakiTip = '';
 
-  var SEVINC = ['Süpersin! 🎉', 'Harikasın! 🌟', 'Makineyi çözdün! 🤩', 'Bravo, kaşif! 🧭'];
-  var CESARET = ['Olsun, tekrar dene! 💪', 'Makineyi biraz daha incele 🔍', 'Sen yaparsın, ben inanıyorum! 🤖', 'Her deneme seni yaklaştırır ✨'];
-
+  function T() { return I18N[dil]; }
   function bugun() { return dateKey(new Date()); }
   function toplamYildiz() {
     var t = 0;
@@ -732,15 +1223,16 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
       o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + (s || 0.15));
     } catch (e) {}
   }
-  function tile(d, cls) { var e = document.createElement('div'); e.className = 'tile d' + d + (cls ? ' ' + cls : ''); e.textContent = d; return e; }
+  function temizle(el) { if (el) el.textContent = ''; }
+  function tile(d, cls) { var e = document.createElement('div'); e.className = 'tile d' + d + (cls ? ' ' + cls : ''); e.textContent = String(d); return e; }
   function slots(el, arr, cls, n) {
-    el.innerHTML = '';
+    temizle(el);
     for (var i = 0; i < n; i++) {
       if (i < arr.length) el.appendChild(tile(arr[i], cls && cls[i]));
       else { var s = document.createElement('div'); s.className = 'slot'; s.textContent = '?'; el.appendChild(s); }
     }
   }
-  function mesaj(id, t) { $(id).textContent = t; }
+  function mesaj(id, txt) { var el = $(id); if (el) el.textContent = txt; }
   function yildizYazi(s) { s = duzSayi(s, 1, 3) ? s : 0; return new Array(s + 1).join('⭐'); }
   function sec(a) { return a[Math.floor(Math.random() * a.length)]; }
   function tema() {
@@ -751,25 +1243,50 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     if (meta) meta.setAttribute('content', guvenliRenk(c[1]));
   }
   function ustCiz() {
+    var t = T();
     $('toplam').textContent = '⭐ ' + toplamYildiz();
-    var g = durum.gunluk; $('seri').textContent = '🔥 ' + shownStreak(g.son, g.seri, bugun());
+    var g = durum.gunluk;
+    $('seri').textContent = '🔥 ' + shownStreak(g.son, g.seri, bugun());
+    $('seri').setAttribute('title', t.streakTitle);
+    var kEl = $('kombo');
+    if (kEl) {
+      kEl.setAttribute('title', t.comboTitle);
+      if (kombo >= 2 || sonHizli) {
+        kEl.classList.remove('hide');
+        kEl.textContent = kombo >= 2 ? '⚡ x' + kombo : '⚡ 1';
+      } else {
+        kEl.classList.add('hide');
+      }
+    }
   }
   function seviyeAcikMi(id) { return id === 1 || !!durum.cozuldu[id - 1]; }
   function seviyeCiz() {
-    var pk = $('paketler'); pk.innerHTML = '';
+    var t = T(), pk = $('paketler');
+    temizle(pk);
     PAKETLER.forEach(function (p) {
-      var b = document.createElement('button'); b.className = 'pk' + (p.id === paket ? ' on' : ''); b.textContent = p.name + (packDone(durum.cozuldu, p.id) ? ' ✅' : '');
-      b.onclick = function () { paket = p.id; seviyeCiz(); }; pk.appendChild(b);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pk' + (p.id === paket ? ' on' : '');
+      b.textContent = packName(p.id, dil) + (packDone(durum.cozuldu, p.id) ? ' ✅' : '');
+      b.onclick = function () { paket = p.id; seviyeCiz(); };
+      pk.appendChild(b);
     });
-    var kutu = $('seviyeler'); kutu.innerHTML = '';
+    var kutu = $('seviyeler');
+    temizle(kutu);
     LEVELS.filter(function (x) { return x.pack === paket; }).forEach(function (x, idx) {
       var acik = seviyeAcikMi(x.id), b = document.createElement('button');
+      b.type = 'button';
       b.className = 'lv' + (L && L.id === x.id ? ' on' : '') + (acik ? '' : ' locked');
       b.style.background = 'linear-gradient(' + guvenliRenk(x.color[0]) + ',' + guvenliRenk(x.color[1]) + ')';
       var yazi = yildizYazi(durum.yildiz[x.id]) || '\u00a0';
-      b.innerHTML = '<span>' + htmlKacis(acik ? String(idx + 1) : '🔒') + '</span><small>' + htmlKacis(yazi) + '</small>';
-      b.setAttribute('aria-label', 'Seviye ' + x.id + ' ' + x.name);
-      b.onclick = function () { if (acik) baslat(x, 'seviye'); else mesaj('sMsg', '🔒 Önce önceki sandığı aç!'); };
+      var sp = document.createElement('span');
+      sp.textContent = acik ? String(idx + 1) : '🔒';
+      var sm = document.createElement('small');
+      sm.textContent = yazi;
+      b.appendChild(sp);
+      b.appendChild(sm);
+      b.setAttribute('aria-label', t.levelAria(x.id, ruleName(x.rule, dil)));
+      b.onclick = function () { if (acik) baslat(x, 'seviye'); else mesaj('sMsg', t.lockedMsg); };
       kutu.appendChild(b);
     });
     ustCiz();
@@ -789,8 +1306,49 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     slots($('yapSlots'), yap.sayilar, null, yap.n);
     $('yapSlots').className = 'slots' + (aktif === 'yap' ? ' active' : '');
   }
+  function hikayeCiz() {
+    if (!L) return;
+    var t = T();
+    if (mod === 'ozel') {
+      $('hikaye').textContent = ruleName(L.rule, dil) + ': ' + t.customStory;
+    } else {
+      var etiket = mod === 'gunluk' ? t.dailyPrefix : '';
+      $('hikaye').textContent = etiket + ruleName(L.rule, dil) + ': ' + ruleStory(L.rule, dil);
+    }
+  }
+  function bannerCiz() {
+    var t = T(), b = $('banner');
+    if (!bannerTip) { b.classList.add('hide'); return; }
+    b.classList.remove('hide');
+    if (bannerTip === 'gunluk') {
+      var bug = bugun(), g = durum.gunluk;
+      b.textContent = g.bitenTarih === bug
+        ? t.dailySolvedBanner(shownStreak(g.son, g.seri, bug))
+        : t.dailyNewBanner;
+    } else if (bannerTip === 'ozel') {
+      b.textContent = t.friendBanner;
+    } else if (bannerTip === 'baglanti') {
+      b.textContent = t.badLink;
+    } else if (bannerTip === 'kayit') {
+      b.textContent = (Object.keys(durum.cozuldu).length || toplamYildiz()) ? t.saveHealed : t.saveLost;
+    }
+  }
+  function rozetCiz() {
+    var r = $('rozetler');
+    temizle(r);
+    PAKETLER.forEach(function (p) {
+      var d = document.createElement('div');
+      d.className = 'rozet' + (packDone(durum.cozuldu, p.id) ? ' var' : '');
+      var bEl = document.createElement('b');
+      bEl.textContent = p.rozet;
+      d.appendChild(bEl);
+      d.appendChild(document.createTextNode(String(packName(p.id, dil)).replace(/^\S+\s/, '')));
+      r.appendChild(d);
+    });
+  }
   function baslat(level, m, puzzle) {
     clearTimeout(finalT);
+    var t = T();
     L = level; mod = m;
     if (m === 'seviye') {
       paket = L.pack;
@@ -798,11 +1356,13 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     }
     bulmaca = puzzle || newPuzzle(L);
     giris = []; tahmin = []; kosu = 0; hatali = 0; ipucuSayisi = 0; aktif = 'giris';
-    var etiket = m === 'gunluk' ? '📅 Günün Makinesi: ' : '';
-    $('hikaye').textContent = etiket + L.name + ': ' + L.story;
-    $('gunluk').innerHTML = ''; mesaj('mMsg', 'Aşağıdan sayılara dokun, makineye koy!'); mesaj('sMsg', '');
+    mMsgTip = 'tap'; sonKazanma = null; sonrakiTip = '';
+    hikayeCiz();
+    temizle($('gunluk'));
+    mesaj('mMsg', t.tapToFeed);
+    mesaj('sMsg', '');
     $('sonRow').classList.add('hide'); $('ac').disabled = false; $('ipucu').disabled = false;
-    $('ipucu').textContent = m === 'seviye' ? '💡 İpucu (−1 ⭐)' : '💡 İpucu';
+    $('ipucu').textContent = m === 'seviye' ? t.hintCost : t.hintFree;
     pit('', 0); tema(); cizSlotlar(); slots($('hedef'), chestTarget(bulmaca, L), null, L.n); seviyeCiz();
   }
   function modGoster(m) {
@@ -811,44 +1371,63 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     $('seviyeAlani').classList.toggle('hide', m !== 'seviye');
     $('kSol').classList.toggle('hide', m === 'yap'); $('kSandik').classList.toggle('hide', m === 'yap');
     $('yapAlani').classList.toggle('hide', m !== 'yap'); $('oyunAlani').classList.toggle('yapmod', m === 'yap');
+    bannerTip = '';
     $('banner').classList.add('hide'); $('final').classList.add('hide');
   }
   function gunlukBaslat() {
-    var t = bugun(), d = dailyPuzzle(t);
+    var bug = bugun(), d = dailyPuzzle(bug);
     modGoster('gunluk'); baslat(LEVELS[d.level - 1], 'gunluk', d.puzzle);
-    var g = durum.gunluk;
-    $('banner').classList.remove('hide');
-    $('banner').textContent = g.bitenTarih === t ? '✅ Bugünkü makineyi çözdün! Seri: 🔥 ' + shownStreak(g.son, g.seri, t) + ' · yarın yeni makine var!' : '📅 Bugünün makinesi bütün oyuncularda aynı. Çöz ve serini büyüt! 🔥';
+    bannerTip = 'gunluk';
+    bannerCiz();
   }
-  function yapGoster() { modGoster('yap'); aktif = 'yap'; L = L || LEVELS[0]; yap.sayilar = []; yapTemizle(); cizYap(); cizSlotlar(); }
+  function yapGoster() { modGoster('yap'); mod = 'yap'; aktif = 'yap'; L = L || LEVELS[0]; yap.sayilar = []; yapTemizle(); cizYap(); cizSlotlar(); }
   function cizYap() {
-    var kc = $('kuralChips'); kc.innerHTML = '';
+    var t = T(), kc = $('kuralChips');
+    temizle(kc);
     Object.keys(RULES).forEach(function (id) {
-      var c = document.createElement('button'); c.className = 'chip' + (yap.kural === id ? ' on' : ''); c.textContent = RULES[id].name;
-      c.onclick = function () { yap.kural = id; yapTemizle(); cizYap(); }; kc.appendChild(c);
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'chip' + (yap.kural === id ? ' on' : '');
+      c.textContent = ruleName(id, dil);
+      c.onclick = function () { yap.kural = id; yapTemizle(); cizYap(); };
+      kc.appendChild(c);
     });
-    var bc = $('boyChips'); bc.innerHTML = '';
+    var bc = $('boyChips');
+    temizle(bc);
     BOYLAR.forEach(function (n) {
-      var c = document.createElement('button'); c.className = 'chip' + (yap.n === n ? ' on' : ''); c.textContent = n + ' sayı';
-      c.onclick = function () { yap.n = n; yap.sayilar = []; yapTemizle(); cizYap(); cizSlotlar(); }; bc.appendChild(c);
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'chip' + (yap.n === n ? ' on' : '');
+      c.textContent = t.digitsChip(n);
+      c.onclick = function () { yap.n = n; yap.sayilar = []; yapTemizle(); cizYap(); cizSlotlar(); };
+      bc.appendChild(c);
     });
   }
   function yapUret() {
-    if (yap.sayilar.length !== yap.n) { mesaj('yMsg', 'Sandık için ' + yap.n + ' sayı yaz!'); return; }
+    var t = T();
+    if (yap.sayilar.length !== yap.n) { mesaj('yMsg', t.needDigits(yap.n)); return; }
     var kod = encodeCustom(yap.kural, yap.sayilar);
-    yapLink = (location.protocol === 'file:' ? location.href.split('#')[0] : location.origin + location.pathname) + kod;
-    $('yapLink').textContent = yapLink; $('yapSonuc').classList.remove('hide'); mesaj('yMsg', '🎉 Bağlantı hazır!');
+    var taban = location.protocol === 'file:'
+      ? location.href.split('#')[0].split('?')[0]
+      : location.origin + location.pathname;
+    yapLink = taban + (dil === 'en' ? '?lang=en' : '') + kod;
+    $('yapLink').textContent = yapLink; $('yapSonuc').classList.remove('hide'); mesaj('yMsg', t.linkReady);
   }
   function ozelBaslat(c) {
-    var lvl = customLevel(c.rule, c.chest.length);
+    var lvl = customLevel(c.rule, c.chest.length, dil);
     modGoster('ozel'); baslat(lvl, 'ozel', { chest: c.chest });
-    $('banner').classList.remove('hide'); $('banner').textContent = '🎁 Bir arkadaşının yaptığı makineyi oynuyorsun!';
+    bannerTip = 'ozel';
+    bannerCiz();
   }
   function aktifListe() { return aktif === 'yap' ? yap.sayilar : (aktif === 'giris' ? giris : tahmin); }
   function sayiEkle(d) {
     if (ekranKapali() || tahminKilitli()) return;
     var hedef = aktifListe(), lim = aktif === 'yap' ? yap.n : L.n;
-    if (hedef.length >= lim) { mesaj(aktif === 'yap' ? 'yMsg' : (aktif === 'giris' ? 'mMsg' : 'sMsg'), 'Kutular doldu! Sil ya da devam et.'); return; }
+    if (hedef.length >= lim) {
+      if (aktif === 'giris') mMsgTip = 'full';
+      mesaj(aktif === 'yap' ? 'yMsg' : (aktif === 'giris' ? 'mMsg' : 'sMsg'), T().boxesFull);
+      return;
+    }
     if (aktif === 'yap') yapTemizle();
     hedef.push(d); bip(300 + d * 40, 0.08); cizSlotlar();
     var kutu = $(aktif === 'yap' ? 'yapSlots' : (aktif === 'giris' ? 'girisSlots' : 'tahminSlots'));
@@ -857,17 +1436,19 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
   }
   function calistir() {
     if (ekranKapali()) return;
-    if (!giris.length) { mesaj('mMsg', 'Önce makineye bir sayı koy!'); return; }
+    var t = T();
+    if (!giris.length) { mMsgTip = 'empty'; mesaj('mMsg', t.feedFirst); return; }
     var cikti = machine(giris, L); kosu++;
     var mbox = $('mbox'); mbox.classList.remove('go'); void mbox.offsetWidth; mbox.classList.add('go'); bip(520, 0.2); pit('dusun', 900);
     var satir = document.createElement('div'); satir.className = 'lrow';
     giris.forEach(function (d) { satir.appendChild(tile(d)); });
     var ok = document.createElement('span'); ok.className = 'arrow'; ok.textContent = '➜'; satir.appendChild(ok);
-    cikti.forEach(function (d) { var t = tile(d); t.classList.add('yeni'); satir.appendChild(t); });
+    cikti.forEach(function (d) { var tl = tile(d); tl.classList.add('yeni'); satir.appendChild(tl); });
     var gun = $('gunluk');
     gun.insertBefore(satir, gun.firstChild);
     while (gun.children.length > 30) gun.removeChild(gun.lastChild);
-    mesaj('mMsg', '✨ Makine bunu yaptı! Ne fark ettin?'); giris = []; cizSlotlar();
+    mMsgTip = 'did';
+    mesaj('mMsg', t.machineDid); giris = []; cizSlotlar();
   }
   function konfeti() {
     var e = ['🎉', '⭐', '🎈', '✨', '🍬', '🌈'];
@@ -879,60 +1460,88 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
   }
   function finalGoster() {
     clearTimeout(finalT);
-    var r = $('rozetler'); r.innerHTML = '';
-    PAKETLER.forEach(function (p) {
-      var d = document.createElement('div'); d.className = 'rozet' + (packDone(durum.cozuldu, p.id) ? ' var' : '');
-      d.innerHTML = '<b>' + htmlKacis(p.rozet) + '</b>' + htmlKacis(String(p.name).replace(/^\S+\s/, '')); r.appendChild(d);
-    });
-    $('fYildiz').textContent = 'Toplam ⭐ ' + toplamYildiz(); $('final').classList.remove('hide'); konfeti();
+    rozetCiz();
+    $('fYildiz').textContent = T().totalStars(toplamYildiz());
+    $('final').classList.remove('hide'); konfeti();
   }
-  function sonrakiButon(metin, fn) { var b = $('sonraki'); b.textContent = metin; b.onclick = fn; $('sonRow').classList.remove('hide'); }
+  function sonrakiButon(tip, fn) {
+    sonrakiTip = tip;
+    var b = $('sonraki'), t = T();
+    b.textContent = tip === 'next' ? t.nextLevelBtn : (tip === 'final' ? t.finalBtn : t.goLevelsBtn);
+    b.onclick = fn;
+    $('sonRow').classList.remove('hide');
+  }
   function siteUrl(tur) {
     if (location.protocol === 'file:') return location.href.split('#')[0];
-    return tur === 'ozel' ? location.href : location.origin + location.pathname;
+    if (tur === 'ozel') return location.href;
+    return location.origin + location.pathname + (dil === 'en' ? '?lang=en' : '');
   }
   function paylasAc(o) {
     if (!o) return;
     clearTimeout(finalT);
-    var d = {}; for (var q in o) d[q] = o[q]; d.url = siteUrl(o.tur); sonMetin = shareText(d);
+    var d = {}; for (var q in o) d[q] = o[q];
+    d.url = siteUrl(o.tur);
+    d.lang = dil;
+    sonMetin = shareText(d, dil);
     $('pMetin').textContent = sonMetin; mesaj('pMsg', '');
     $('pWa').href = 'https://wa.me/?text=' + encodeURIComponent(sonMetin); $('pSistem').hidden = !(navigator.share); $('paylas').classList.remove('hide');
   }
+  function kazanmaMesaji(k) {
+    var t = T(), ek = '';
+    if (k.rozetPaket) {
+      ek += t.badgeEarned(String(packName(k.rozetPaket, dil)).replace(/^\S+\s/, ''));
+    }
+    if (k.hizli) ek += t.quickSolveTag;
+    if (k.kombo >= 2) ek += t.comboTag(k.kombo);
+    if (k.gunlukSeri > 0) ek += t.streakSuffix(k.gunlukSeri);
+    return t.cheers[k.cheerIdx % t.cheers.length] + ' ' + yildizYazi(k.yildiz) + ek;
+  }
   function sandikAc() {
     if (ekranKapali() || $('ac').disabled) return;
-    if (tahmin.length !== L.n) { mesaj('sMsg', 'Sandık için ' + L.n + ' sayı yaz!'); return; }
+    var t = T();
+    if (tahmin.length !== L.n) { mesaj('sMsg', t.needDigits(L.n)); return; }
     if (solve(bulmaca, L, tahmin)) {
       var ceza = mod === 'seviye' ? 0 : Math.min(ipucuSayisi, 2);
-      var s = Math.max(1, stars(kosu) - ceza), ek = '', oncekiPaket = false;
+      var s = Math.max(1, stars(kosu) - ceza), oncekiPaket = false;
+      var hizli = isQuickSolve(kosu, hatali, ipucuSayisi);
+      kombo = nextCombo(kombo, hatali);
+      sonHizli = hizli;
       slots($('tahminSlots'), tahmin, tahmin.map(function () { return 'ok'; }), L.n);
       $('ac').disabled = true; $('ipucu').disabled = true; pit('sevin', 2400);
-      sonSonuc = { tur: mod, sira: L.id, yildiz: s, kosu: kosu, hatali: hatali, seri: 0 };
+      sonSonuc = { tur: mod, sira: L.id, yildiz: s, kosu: kosu, hatali: hatali, seri: 0, hizli: hizli, kombo: kombo };
+      var rozetPaket = '';
+      var gunlukSeri = 0;
       if (mod === 'seviye') {
         oncekiPaket = packDone(durum.cozuldu, L.pack);
         durum.yildiz[L.id] = Math.max(durum.yildiz[L.id] || 0, s); durum.cozuldu[L.id] = true;
-        var pk = PAKETLER.filter(function (p) { return p.id === L.pack; })[0];
-        if (!oncekiPaket && packDone(durum.cozuldu, L.pack)) ek = ' 🏅 ' + pk.name.replace(/^\S+\s/, '') + ' rozeti kazandın!';
+        if (!oncekiPaket && packDone(durum.cozuldu, L.pack)) rozetPaket = L.pack;
         var biten = L.id;
-        if (biten < LEVELS.length) sonrakiButon('Sonraki Seviye →', function () { baslat(LEVELS[biten], 'seviye'); });
-        else { clearTimeout(finalT); sonrakiButon('🏆 Final', finalGoster); finalT = setTimeout(finalGoster, 1600); }
+        if (biten < LEVELS.length) sonrakiButon('next', function () { baslat(LEVELS[biten], 'seviye'); });
+        else { clearTimeout(finalT); sonrakiButon('final', finalGoster); finalT = setTimeout(finalGoster, 1600); }
       } else {
         if (mod === 'gunluk') {
-          var t = bugun(), g = durum.gunluk;
-          if (g.bitenTarih !== t) { g.seri = nextStreak(g.son, g.seri, t); g.son = t; g.bitenTarih = t; g.enIyi = Math.max(g.enIyi || 0, g.seri); }
-          ek = ' Seri: 🔥 ' + g.seri; sonSonuc.seri = g.seri;
-          $('banner').textContent = '✅ Bugünkü makineyi çözdün! Seri: 🔥 ' + g.seri + ' · yarın yeni makine var!';
+          var bug = bugun(), g = durum.gunluk;
+          if (g.bitenTarih !== bug) { g.seri = nextStreak(g.son, g.seri, bug); g.son = bug; g.bitenTarih = bug; g.enIyi = Math.max(g.enIyi || 0, g.seri); }
+          gunlukSeri = g.seri; sonSonuc.seri = g.seri;
+          bannerTip = 'gunluk';
+          bannerCiz();
         }
-        sonrakiButon('🎮 Seviyelere Git →', function () { modGoster('seviye'); baslat(LEVELS[nextLevelId(durum.cozuldu) - 1], 'seviye'); });
+        sonrakiButon('levels', function () { modGoster('seviye'); baslat(LEVELS[nextLevelId(durum.cozuldu) - 1], 'seviye'); });
       }
+      sonKazanma = {
+        cheerIdx: Math.floor(Math.random() * t.cheers.length),
+        yildiz: s, rozetPaket: rozetPaket, hizli: hizli, kombo: kombo, gunlukSeri: gunlukSeri
+      };
       var kart = $('kSandik'); kart.classList.remove('zafer'); void kart.offsetWidth; kart.classList.add('zafer');
-      kaydet(); mesaj('sMsg', sec(SEVINC) + ' ' + yildizYazi(s) + ek);
+      kaydet(); mesaj('sMsg', kazanmaMesaji(sonKazanma));
       bip(660, 0.15); setTimeout(function () { bip(880, 0.25); }, 160); konfeti(); seviyeCiz();
     } else {
       var fb = feedback(tahmin, L, bulmaca), dogru = fb.filter(Boolean).length; hatali++;
+      kombo = 0; sonHizli = false; ustCiz();
       slots($('tahminSlots'), tahmin, fb.map(function (b) { return b ? 'ok' : 'bad'; }), L.n);
       var kart2 = $('kSandik'); kart2.classList.remove('salla'); void kart2.offsetWidth; kart2.classList.add('salla');
-      var yon = kosu === 0 ? ' Önce makineyi birkaç kez çalıştır!' : (hatali >= 3 ? ' İpucu istersen 💡 düğmesine bas.' : '');
-      mesaj('sMsg', (dogru > 0 ? 'Neredeyse! ' + dogru + ' kutu doğru ✅. ' : 'Henüz değil. ') + sec(CESARET) + yon);
+      var yon = kosu === 0 ? t.tryRunFirst : (hatali >= 3 ? t.tryHintBtn : '');
+      mesaj('sMsg', t.almostPrefix(dogru) + sec(t.courage) + yon);
       bip(200, 0.25); pit('uzgun', 2000);
       var foto = tahmin.slice();
       setTimeout(function () {
@@ -945,27 +1554,30 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
   }
   function ipucuVer() {
     if (ekranKapali() || $('ac').disabled) return;
+    var t = T();
     if (ipucuSayisi > 0) {
-      mesaj('mMsg', '💡 ' + hintText(L));
+      mMsgTip = 'hint';
+      mesaj('mMsg', '💡 ' + hintText(L, dil));
       return;
     }
     if (mod === 'seviye') {
-      if (toplamYildiz() < 1) { mesaj('mMsg', '⭐ İpucu için yıldızın yok. Önce bir sandık aç!'); return; }
+      if (toplamYildiz() < 1) { mMsgTip = 'nostars'; mesaj('mMsg', t.noStarsHint); return; }
       durum.harcanan = (durum.harcanan || 0) + 1; kaydet();
     }
-    ipucuSayisi++; mesaj('mMsg', '💡 ' + hintText(L)); seviyeCiz();
+    ipucuSayisi++; mMsgTip = 'hint'; mesaj('mMsg', '💡 ' + hintText(L, dil)); seviyeCiz();
   }
   function kopyala(metin, id) {
-    function bitti() { mesaj(id, '📋 Kopyalandı!'); }
+    var t = T();
+    function bitti() { mesaj(id, t.copiedMsg); }
     function yedek() {
       try {
-        var t = document.createElement('textarea'); t.value = metin; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0;font-size:16px';
-        document.body.appendChild(t); t.select(); t.setSelectionRange(0, 99999);
-        var ok = document.execCommand('copy'); t.remove();
+        var ta = document.createElement('textarea'); ta.value = metin; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;font-size:16px';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 99999);
+        var ok = document.execCommand('copy'); ta.remove();
         if (ok) { bitti(); return; }
       } catch (e) {}
       try { var m = $(id === 'yMsg' ? 'yapLink' : 'pMetin'); if (m) { var r = document.createRange(); r.selectNodeContents(m); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } } catch (e2) {}
-      mesaj(id, 'Otomatik kopyalanamadı: metin seçildi, basılı tutup "Kopyala"yı seç.');
+      mesaj(id, t.copyFallback);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(metin).then(bitti, yedek); else yedek();
   }
@@ -975,6 +1587,7 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     durum.ses = ses;
     sesAcik = ses;
     sonSeviye = null;
+    kombo = 0; sonHizli = false;
     sesCiz();
     kaydet(); modGoster('seviye'); baslat(LEVELS[0], 'seviye');
   }
@@ -984,10 +1597,12 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     });
   }
   function sesCiz() {
+    var t = T();
     $('ses').textContent = sesAcik ? '🔊' : '🔇';
     $('ses').setAttribute('aria-pressed', sesAcik ? 'true' : 'false');
+    $('ses').setAttribute('aria-label', t.soundAria);
     var b = $('durakSes');
-    if (b) b.textContent = sesAcik ? '🔊 Ses açık' : '🔇 Ses kapalı';
+    if (b) b.textContent = sesAcik ? t.soundOnBtn : t.soundOffBtn;
   }
   function kapatGiris() {
     var el = $('girisEkrani');
@@ -996,28 +1611,26 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     setTimeout(function () { el.classList.add('hide'); }, 260);
   }
   function hazirGiris() {
-    var btn = $('girisOyna'), ozet = $('girisOzet'), yuk = $('yukleniyor');
+    var t = T(), btn = $('girisOyna'), ozet = $('girisOzet'), yuk = $('yukleniyor');
     var coz = Object.keys(durum.cozuldu).length;
     if (yuk) yuk.classList.add('hide');
-    if (baglantiHata) ozet.textContent = 'Bu bağlantı okunamadı. Seviyelerden devam edebilirsin.';
-    else if (kayitBozuk && coz === 0 && toplamYildiz() === 0) ozet.textContent = 'Kayıt okunamadı. Yeni bir oyun başlıyor.';
-    else if (kayitBozuk) ozet.textContent = 'Kaydın bir kısmı düzeltilerek korundu.';
-    else if (coz > 0) ozet.textContent = '⭐ ' + toplamYildiz() + ' · ' + coz + ' sandık açıldı';
-    else ozet.textContent = '16 seviye · reklamsız · çevrimdışı';
-    btn.textContent = coz > 0 ? 'Devam et' : 'Oyna';
+    if (baglantiHata) ozet.textContent = t.badLink;
+    else if (kayitBozuk && coz === 0 && toplamYildiz() === 0) ozet.textContent = t.saveLost;
+    else if (kayitBozuk) ozet.textContent = t.saveHealed;
+    else if (coz > 0) ozet.textContent = t.splashProgress(toplamYildiz(), coz);
+    else ozet.textContent = t.splashMeta(LEVELS.length);
+    btn.textContent = coz > 0 ? t.continueBtn : t.playBtn;
     btn.disabled = false;
   }
   function kayitBanner() {
     if (!kayitBozuk) return;
-    $('banner').classList.remove('hide');
-    $('banner').textContent = (Object.keys(durum.cozuldu).length || toplamYildiz())
-      ? 'Kaydın bir kısmı düzeltilerek korundu.'
-      : 'Kayıt okunamadı. Yeni bir oyun başlıyor.';
+    bannerTip = 'kayit';
+    bannerCiz();
   }
   function baglantiBanner() {
     baglantiHata = true;
-    $('banner').classList.remove('hide');
-    $('banner').textContent = 'Bu bağlantı okunamadı. Seviyelerden devam edebilirsin.';
+    bannerTip = 'baglanti';
+    bannerCiz();
   }
   function durakAc() {
     if (ekranKapali()) return;
@@ -1031,6 +1644,131 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     var ayni = (mod === 'gunluk' || mod === 'ozel') ? bulmaca : null;
     durakKapat();
     baslat(L, mod, ayni);
+  }
+
+  function dilUygula() {
+    var t = T(), en = dil === 'en';
+    document.documentElement.lang = dil;
+    document.title = t.pageTitle;
+    var md = document.querySelector('meta[name=description]');
+    if (md) md.setAttribute('content', t.metaDesc);
+
+    $('dilTr').classList.toggle('on', !en);
+    $('dilEn').classList.toggle('on', en);
+    $('dil').setAttribute('aria-label', t.langAria);
+    if ($('gDilTr')) $('gDilTr').classList.toggle('on', !en);
+    if ($('gDilEn')) $('gDilEn').classList.toggle('on', en);
+    if ($('girisDil')) $('girisDil').setAttribute('aria-label', t.langAria);
+
+    $('anaBaslik').textContent = t.appName;
+    $('altBaslik').textContent = t.appSub;
+    $('durak').setAttribute('aria-label', t.pauseAria);
+    $('tabSeviye').textContent = t.tabLevels;
+    $('tabGunluk').textContent = t.tabDaily;
+    $('tabYap').textContent = t.tabCustom;
+
+    $('makineBaslik').textContent = t.machineTitle;
+    $('kbGiris').setAttribute('aria-label', t.kbMachineAria);
+    $('kbTahmin').setAttribute('aria-label', t.kbChestAria);
+    $('kbYap').setAttribute('aria-label', t.kbCustomAria);
+    Array.prototype.forEach.call(document.querySelectorAll('.kbbtn'), function (b) { b.textContent = t.openPadBtn; });
+    $('sil').textContent = t.delBtn;
+    $('calistir').textContent = t.runBtn;
+
+    $('sandikBaslik').textContent = t.chestTitle;
+    $('hedefEtiket').textContent = t.targetLabel;
+    $('tahminEtiket').textContent = t.guessLabel;
+    $('ipucu').textContent = mod === 'seviye' ? t.hintCost : t.hintFree;
+    $('ac').textContent = t.openChestBtn;
+    $('paylasBtn').textContent = t.shareBtn;
+    if (sonrakiTip) {
+      $('sonraki').textContent = sonrakiTip === 'next' ? t.nextLevelBtn : (sonrakiTip === 'final' ? t.finalBtn : t.goLevelsBtn);
+    } else {
+      $('sonraki').textContent = t.nextLevelBtn;
+    }
+
+    $('yapBaslik').textContent = t.customTitle;
+    $('yapAdim1').textContent = t.customStep1;
+    $('yapAdim2').textContent = t.customStep2;
+    $('yapAdim3').textContent = t.customStep3;
+    $('yapSil').textContent = t.delBtn;
+    $('yapUret').textContent = t.createLinkBtn;
+    $('yapGonderEtiket').textContent = t.sendLinkLabel;
+    $('yapKopyala').textContent = t.copyBtn;
+    $('yapDene').textContent = t.tryBtn;
+
+    $('padBaslik').textContent = t.padTitle;
+    Array.prototype.forEach.call(document.querySelectorAll('#pad .key'), function (b, idx) {
+      b.setAttribute('aria-label', t.digitAria(idx));
+    });
+    $('padNot').textContent = t.padNote;
+    $('padKbd').textContent = t.padKbd;
+
+    $('ebeveynOzet').textContent = t.parentSummary;
+    $('ebeveynTr').classList.toggle('hide', en);
+    $('ebeveynEn').classList.toggle('hide', !en);
+    $('sifirla').textContent = t.resetBtn;
+    $('seo').setAttribute('aria-label', t.seoAria);
+    $('seoTr').classList.toggle('hide', en);
+    $('seoEn').classList.toggle('hide', !en);
+
+    $('final').setAttribute('aria-label', t.finalAria);
+    $('fBaslik').textContent = t.finalHeading;
+    $('fMetin').textContent = t.finalSub;
+    $('fBastan').textContent = t.playAgainBtn;
+    $('fPaylas').textContent = t.shareBtn;
+    $('fKapat').textContent = t.closeBtn;
+    if (!$('final').classList.contains('hide')) {
+      rozetCiz();
+      $('fYildiz').textContent = t.totalStars(toplamYildiz());
+    }
+
+    $('paylas').setAttribute('aria-label', t.shareAria);
+    $('pBaslik').textContent = t.shareHeading;
+    $('pNot').textContent = t.shareNote;
+    $('pSistem').textContent = t.shareSysBtn;
+    $('pKopyala').textContent = t.copyResBtn;
+    $('pWa').textContent = t.waBtn;
+    $('pKapat').textContent = t.closeBtn;
+    if (!$('paylas').classList.contains('hide') && sonSonuc) {
+      paylasAc(sonSonuc);
+    }
+
+    $('duraklat').setAttribute('aria-label', t.pauseDialogAria);
+    $('durakBaslik').textContent = t.pauseHeading;
+    $('durakAlt').textContent = t.pauseSub;
+    $('devam').textContent = t.resumeBtn;
+    $('durakBastan').textContent = t.restartPuzzleBtn;
+
+    $('girisEkrani').setAttribute('aria-label', t.appName);
+    $('girisBaslik').textContent = t.appName;
+    $('girisAlt').textContent = t.appSub;
+    $('girisNasil').textContent = t.howToBtn;
+    if (!$('girisOyna').disabled) hazirGiris();
+    else { $('girisOzet').textContent = t.loading; $('girisOyna').textContent = t.loading; }
+
+    sesCiz();
+    if (L) {
+      hikayeCiz();
+      if (mMsgTip === 'tap') mesaj('mMsg', t.tapToFeed);
+      else if (mMsgTip === 'empty') mesaj('mMsg', t.feedFirst);
+      else if (mMsgTip === 'did') mesaj('mMsg', t.machineDid);
+      else if (mMsgTip === 'full') mesaj('mMsg', t.boxesFull);
+      else if (mMsgTip === 'hint') mesaj('mMsg', '💡 ' + hintText(L, dil));
+      else if (mMsgTip === 'nostars') mesaj('mMsg', t.noStarsHint);
+      if ($('ac').disabled && sonKazanma) mesaj('sMsg', kazanmaMesaji(sonKazanma));
+      else mesaj('sMsg', '');
+      seviyeCiz();
+    }
+    cizYap();
+    if (yapLink) yapUret();
+    bannerCiz();
+  }
+
+  function dilDegistir() {
+    dil = dil === 'tr' ? 'en' : 'tr';
+    try { localStorage.setItem(LANG_KEY, dil); } catch (e) {}
+    dilUygula();
   }
 
   /* Klavye: 0-9 yaz, Backspace sil, Enter çalıştır/aç, kutu içindeyken Tab kutu değiştir, Esc kapat */
@@ -1091,8 +1829,8 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     var pad = $('pad');
     for (var d = 0; d <= 9; d++) {
       (function (d) {
-        var b = document.createElement('button'); b.className = 'key d' + d; b.textContent = d;
-        b.type = 'button'; b.setAttribute('aria-label', 'Sayı ' + d); b.onclick = function () { sayiEkle(d); }; pad.appendChild(b);
+        var b = document.createElement('button'); b.className = 'key d' + d; b.textContent = String(d);
+        b.type = 'button'; b.setAttribute('aria-label', T().digitAria(d)); b.onclick = function () { sayiEkle(d); }; pad.appendChild(b);
       })(d);
     }
     $('girisSlots').onclick = function () { kbDokun('giris'); };
@@ -1104,6 +1842,8 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     $('yapKopyala').onclick = function () { kopyala(yapLink, 'yMsg'); };
     $('yapDene').onclick = function () { if (!yapLink || yapLink.indexOf('#') === -1) return; var c = decodeCustom(yapLink.slice(yapLink.indexOf('#'))); if (c) ozelBaslat(c); };
     $('calistir').onclick = calistir; $('ac').onclick = sandikAc; $('ipucu').onclick = ipucuVer;
+    $('dil').onclick = dilDegistir;
+    if ($('girisDil')) $('girisDil').onclick = dilDegistir;
     $('ses').onclick = function () { sesAcik = !sesAcik; durum.ses = sesAcik; sesCiz(); kaydet(); };
     $('durak').onclick = durakAc;
     $('devam').onclick = durakKapat;
@@ -1115,16 +1855,16 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
       var az = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       $('seo').scrollIntoView({ behavior: az ? 'auto' : 'smooth', block: 'start' });
     };
-    sesCiz();
-    $('sifirla').onclick = function () { if (confirm('Tüm yıldızlar, rozetler ve seri silinsin mi?')) sifirlaTum(); };
+    $('sifirla').onclick = function () { if (confirm(T().resetConfirm)) sifirlaTum(); };
     $('fKapat').onclick = function () { clearTimeout(finalT); $('final').classList.add('hide'); };
-    $('fPaylas').onclick = function () { paylasAc({ tur: 'final', toplam: toplamYildiz() }); };
+    $('fPaylas').onclick = function () { sonSonuc = { tur: 'final', toplam: toplamYildiz() }; paylasAc(sonSonuc); };
     $('paylasBtn').onclick = function () { paylasAc(sonSonuc); };
     $('pKapat').onclick = function () { $('paylas').classList.add('hide'); };
     $('pKopyala').onclick = function () { kopyala(sonMetin, 'pMsg'); };
     $('pSistem').onclick = function () {
       if (!navigator.share) return;
-      navigator.share({ text: sonMetin }).then(function () { mesaj('pMsg', '✅ Paylaşıldı!'); }, function (e) { if (!e || e.name !== 'AbortError') mesaj('pMsg', 'Paylaşım açılamadı; kopyala düğmesini dene.'); });
+      var t = T();
+      navigator.share({ text: sonMetin }).then(function () { mesaj('pMsg', t.sharedOk); }, function (e) { if (!e || e.name !== 'AbortError') mesaj('pMsg', t.shareFail); });
     };
     $('fBastan').onclick = function () { clearTimeout(finalT); $('final').classList.add('hide'); modGoster('seviye'); baslat(LEVELS[0], 'seviye'); };
     document.querySelectorAll('#modlar .tab').forEach(function (b) {
@@ -1145,6 +1885,7 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
       if (c.hata) { baglantiBanner(); if (!$('girisEkrani').classList.contains('hide')) hazirGiris(); return; }
       kapatGiris(); ozelBaslat(c);
     });
+    dilUygula();
     var c0 = baglantiOku(location.hash);
     if (c0 && !c0.hata) { kapatGiris(); ozelBaslat(c0); }
     else {
