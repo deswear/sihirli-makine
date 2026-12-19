@@ -1,7 +1,7 @@
 // Sihirli Makine: çevrimdışı servis çalışanı.
 // Strateji: sayfa (HTML) için önce ağ (güncelleme hemen gelir), ağ yoksa önbellek; diğer dosyalar önbellek öncelikli + arka planda yenileme. Ağ yoksa oyun yine açılır.
 // Sürüm değişince yalnızca bu uygulamanın eski önbelleği silinir. Hiçbir kullanıcı verisi saklanmaz ya da gönderilmez.
-const SURUM = 'sihirli-makine-v6';
+const SURUM = 'sihirli-makine-v7';
 const ON_EK = 'sihirli-makine-';
 const DOSYALAR = [
   './',
@@ -13,6 +13,7 @@ const DOSYALAR = [
   './icon-maskable-512.png',
   './apple-touch-icon.png',
   './start_hero.jpg',
+  './mia_mascot.png',
   './fonts/fredoka-latin-600-normal.woff2',
   './fonts/fredoka-latin-700-normal.woff2',
   './fonts/fredoka-latin-ext-600-normal.woff2',
