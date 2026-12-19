@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; manifest-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; media-src 'none'; style-src 'self' 'sha256-t7Iob5e/ERTOmBbFVSq9R/ISvKnvqUYD2WvsU9pxnJk='; script-src 'self' 'sha256-vk23xXMwRH4Da5RssvjXEn1QolcPdPB4+DjgC2jkBsY=' 'sha256-1ARufMNxhWg/vlEk2rh/C1BC2CuZw8YoO/n1OORslvI='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; manifest-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; media-src 'none'; style-src 'self' 'sha256-nel2RHIs+5XfeIJxptJhjQ6R52JPw/l2SdrWjRHtQdI='; script-src 'self' 'sha256-vk23xXMwRH4Da5RssvjXEn1QolcPdPB4+DjgC2jkBsY=' 'sha256-1ARufMNxhWg/vlEk2rh/C1BC2CuZw8YoO/n1OORslvI='">
 <meta name="theme-color" content="#7c3aed">
 <title>Sihirli Makine — Çocuklar İçin Ücretsiz Matematik ve Örüntü Oyunu</title>
 <meta name="description" content="Mia ile sayıların sırrını bul! 7–12 yaş için ücretsiz, reklamsız ve çevrimdışı çalışan örüntü bulmaca oyunu: 20 seviye, Günün Makinesi ve kendi makineni yap.">
@@ -238,11 +238,13 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 .yukleniyor{height:8px;border-radius:99px;background:#e0e7ff;overflow:hidden;margin:8px 0 12px}
 .yukleniyor span{display:block;height:100%;width:42%;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2));animation:yukari 1s ease-in-out infinite}
 .giris-kart{animation:belirme .4s ease both}
-.giris-pit{width:128px;height:128px;margin:0 auto 2px;animation:bob 2.2s ease-in-out infinite;filter:drop-shadow(0 8px 0 rgba(99,102,241,.22))}
+.giris-pit{width:76px;height:76px;margin:-44px auto 2px;position:relative;z-index:2;background:#fff;border-radius:50%;padding:4px;box-shadow:0 6px 16px rgba(30,27,75,.28);animation:bob 2.2s ease-in-out infinite}
+.hero-strip{width:100%;height:126px;border-radius:18px;overflow:hidden;margin:6px 0 10px;border:2px solid rgba(99,102,241,.32);box-shadow:0 8px 20px rgba(30,27,75,.22)}
+.hero-strip img{width:100%;height:100%;object-fit:cover;display:block}
 .giris-kart h2{font-size:32px;margin:2px 0 4px}
 .giris-alt{margin:0;font-size:17px;line-height:1.35}
 .giris-ozet{min-height:24px;margin:8px 0 0;font-weight:700}
-#girisEkrani{transition:opacity .25s ease;background:linear-gradient(180deg,rgba(22,18,52,.40) 0%,rgba(16,12,42,.74) 100%),url("start_hero.jpg") center/cover no-repeat}
+#girisEkrani{transition:opacity .25s ease;background:linear-gradient(180deg,rgba(22,18,52,.20) 0%,rgba(16,12,42,.54) 100%),url("start_hero.jpg") center/cover no-repeat}
 #girisEkrani .giris-kart{background:rgba(255,255,255,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 46px rgba(15,10,45,.45),0 6px 0 rgba(99,102,241,.28)}
 #duraklat{background:rgba(20,16,52,.52);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #girisEkrani.kapanir{opacity:0}
@@ -471,6 +473,7 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 </div>
 <div id="duraklat" class="overlay hide" role="dialog" aria-modal="true" aria-label="Duraklatıldı">
  <div class="fcard">
+  <div class="hero-strip"><img src="start_hero.jpg" alt=""></div>
   <div class="kutlama" aria-hidden="true">⏸️</div>
   <h2 id="durakBaslik">Duraklatıldı</h2>
   <p class="giris-alt" id="durakAlt">Mia bekliyor. Hazır olunca devam et.</p>
@@ -482,6 +485,7 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 <div id="girisEkrani" class="overlay giris-ekran" role="dialog" aria-modal="true" aria-label="Sihirli Makine">
  <div class="fcard giris-kart">
   <div class="giris-ust"><button class="lang" id="girisDil" type="button" aria-label="Dili değiştir (TR | EN)"><span id="gDilTr" class="on">TR</span> | <span id="gDilEn">EN</span></button></div>
+  <div class="hero-strip"><img src="start_hero.jpg" alt=""></div>
   <svg class="pit giris-pit" viewBox="0 0 100 100" aria-hidden="true">
    <g class="ant"><line x1="50" y1="8" x2="50" y2="24" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="#f472b6"/></g>
    <rect x="16" y="22" width="68" height="54" rx="18" fill="#e0e7ff" stroke="#6366f1" stroke-width="4"/>
