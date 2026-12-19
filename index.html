@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; manifest-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; media-src 'none'; style-src 'self' 'sha256-LqfhmZO8V5sbQ728j5sZ71a4lu2xeq9sb+pAROgH/CY='; script-src 'self' 'sha256-vk23xXMwRH4Da5RssvjXEn1QolcPdPB4+DjgC2jkBsY=' 'sha256-1ARufMNxhWg/vlEk2rh/C1BC2CuZw8YoO/n1OORslvI='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; manifest-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; media-src 'none'; style-src 'self' 'sha256-t7Iob5e/ERTOmBbFVSq9R/ISvKnvqUYD2WvsU9pxnJk='; script-src 'self' 'sha256-vk23xXMwRH4Da5RssvjXEn1QolcPdPB4+DjgC2jkBsY=' 'sha256-1ARufMNxhWg/vlEk2rh/C1BC2CuZw8YoO/n1OORslvI='">
 <meta name="theme-color" content="#7c3aed">
 <title>Sihirli Makine — Çocuklar İçin Ücretsiz Matematik ve Örüntü Oyunu</title>
 <meta name="description" content="Mia ile sayıların sırrını bul! 7–12 yaş için ücretsiz, reklamsız ve çevrimdışı çalışan örüntü bulmaca oyunu: 20 seviye, Günün Makinesi ve kendi makineni yap.">
@@ -242,7 +242,9 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 .giris-kart h2{font-size:32px;margin:2px 0 4px}
 .giris-alt{margin:0;font-size:17px;line-height:1.35}
 .giris-ozet{min-height:24px;margin:8px 0 0;font-weight:700}
-#girisEkrani{transition:opacity .25s ease}
+#girisEkrani{transition:opacity .25s ease;background:linear-gradient(180deg,rgba(22,18,52,.40) 0%,rgba(16,12,42,.74) 100%),url("start_hero.jpg") center/cover no-repeat}
+#girisEkrani .giris-kart{background:rgba(255,255,255,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 46px rgba(15,10,45,.45),0 6px 0 rgba(99,102,241,.28)}
+#duraklat{background:rgba(20,16,52,.52);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #girisEkrani.kapanir{opacity:0}
 #girisEkrani .big,#duraklat .big{width:100%;flex:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

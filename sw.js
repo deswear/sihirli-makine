@@ -12,6 +12,7 @@ const DOSYALAR = [
   './icon-512.png',
   './icon-maskable-512.png',
   './apple-touch-icon.png',
+  './start_hero.jpg',
   './fonts/fredoka-latin-600-normal.woff2',
   './fonts/fredoka-latin-700-normal.woff2',
   './fonts/fredoka-latin-ext-600-normal.woff2',
