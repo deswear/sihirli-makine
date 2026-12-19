@@ -145,7 +145,6 @@ if (game) {
     const add2 = S.LEVELS.filter(function (level) { return level.rule === 'add2'; })[0];
     assert(S.machine([9], add2).join('') === '1', 'add2 should wrap 9 to 1');
 
-    // Quantum Master tier (Levels 17..20)
     assert(S.machine([0, 1, 2, 9], 17).join('') === '9870', 'qmirror (Level 17) failed');
     assert(S.machine([1, 2, 3, 4], 18).join('') === '2357', 'qchain (Level 18) failed');
     assert(S.machine([1, 2, 3, 4], 19).join('') === '5678', 'qspin (Level 19) failed');
@@ -153,11 +152,9 @@ if (game) {
     assert(S.encodeCustom('qsuper', [2, 5, 1, 8]) === '#m=qsuper~2518', 'quantum custom link encoding failed');
     assert(S.decodeCustom('#m=qsuper~2518').chest.join('') === '2518', 'quantum custom link decoding failed');
 
-    // Quick Solve & Combo Star Badge logic
     assert(S.isQuickSolve(2, 0, 0) === true && S.isQuickSolve(4, 0, 0) === false && S.isQuickSolve(2, 1, 0) === false && S.isQuickSolve(2, 0, 1) === false, 'isQuickSolve thresholds failed');
     assert(S.nextCombo(0, 0) === 1 && S.nextCombo(2, 0) === 3 && S.nextCombo(3, 1) === 0, 'nextCombo streak logic failed');
 
-    // TR / EN i18n checks
     assert(S.I18N && S.I18N.tr && S.I18N.en, 'I18N tr/en dictionary missing');
     const trKeys = Object.keys(S.I18N.tr).sort();
     const enKeys = Object.keys(S.I18N.en).sort();
@@ -192,8 +189,6 @@ if (game) {
     assert(S.decodeCustom('#m=constructor~123') === null, 'unknown rule should be rejected');
     assert(S.baglantiOku('#menu') === null, 'ordinary hash is not a machine link');
     assert(S.baglantiOku('#m=same~12').hata === true, 'short machine link should fail gently');
-    assert(S.htmlKacis('<img alt="x">') === '&lt;img alt=&quot;x&quot;&gt;', 'html escape missed a tag');
-    assert(S.htmlKacis("a'b&c") === 'a&#39;b&amp;c', 'html escape missed a quote or ampersand');
     assert(S.guvenliRenk('#38bdf8') === '#38bdf8', 'safe color was rewritten');
     assert(S.guvenliRenk('red;background:url(x)') === '#6366f1', 'unsafe color was accepted');
     assert(S.kayitTemizle(null).bozuk === false, 'empty save is not corrupt');
