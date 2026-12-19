@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; manifest-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; media-src 'none'; style-src 'self' 'sha256-neUy5a2bCFsI+D2zSvH0vjbz3o5eJGzLlN/IeeNGg64='; script-src 'self' 'sha256-vk23xXMwRH4Da5RssvjXEn1QolcPdPB4+DjgC2jkBsY=' 'sha256-1ARufMNxhWg/vlEk2rh/C1BC2CuZw8YoO/n1OORslvI='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; manifest-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; media-src 'none'; style-src 'self' 'sha256-DUdMiRe/K5eulS34cxOEsFtsqHUh4fdCSsOokjlHSHQ='; script-src 'self' 'sha256-vk23xXMwRH4Da5RssvjXEn1QolcPdPB4+DjgC2jkBsY=' 'sha256-TSz/FXWDUJSy/xpRQU85wX8s9vkD2XCsM2h0+iMarCo='">
 <meta name="theme-color" content="#7c3aed">
 <title>Sihirli Makine — Çocuklar İçin Ücretsiz Matematik ve Örüntü Oyunu</title>
 <meta name="description" content="Mia ile sayıların sırrını bul! 7–12 yaş için ücretsiz, reklamsız ve çevrimdışı çalışan örüntü bulmaca oyunu: 20 seviye, Günün Makinesi ve kendi makineni yap.">
@@ -109,10 +109,10 @@ button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset
 body{font-family:Fredoka,"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:600;color:var(--ink);
  background:linear-gradient(160deg,var(--c1),var(--c2));background-attachment:fixed;
  padding:calc(12px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
- transition:background .5s;overflow-x:hidden;overflow-x:clip}
+ transition:background .5s;overflow-x:clip}
 .wrap{max-width:520px;margin:0 auto}
 header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.mascot{font-size:44px;animation:bob 2.2s ease-in-out infinite}
+.mascot{animation:bob 2.2s ease-in-out infinite}
 h1{margin:0;font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-height:1.1}
 .sub{color:#fff;opacity:.95;font-size:14px}
 .top-r{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -177,9 +177,8 @@ h1{margin:0;font-size:26px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-h
 .kbin{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;font-size:16px;cursor:pointer;z-index:2;caret-color:transparent;background:transparent}
 .kbbtn{display:block;margin:6px auto 0;min-height:44px;font-size:15px}
 .sw:focus-within .slots{outline:3px solid var(--c2);outline-offset:2px}
-.overlay{overflow:auto}.fcard{margin:auto}.cardpre{user-select:text;-webkit-user-select:text}
 .sonrow{display:flex;gap:8px;margin-top:8px}.sonrow .big{margin:0}.pay{background:linear-gradient(#0ea5e9,#0369a1);flex:0 0 36%}
-.cardpre{white-space:pre-wrap;background:#f5f3ff;border-radius:16px;padding:12px;font-size:17px;line-height:1.4;text-align:left;margin:10px 0;word-break:break-word}
+.cardpre{white-space:pre-wrap;background:#f5f3ff;border-radius:16px;padding:12px;font-size:17px;line-height:1.4;text-align:left;margin:10px 0;word-break:break-word;user-select:text;-webkit-user-select:text}
 .par{font-size:14px;line-height:1.45}.par ul{margin:4px 0 8px;padding-left:20px}.par p{margin:6px 0}
 .kbd{display:none;font-size:12px;opacity:.8;text-align:center;margin-top:4px}
 details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
@@ -198,11 +197,10 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 .pit.sevin{animation:hop .5s ease-in-out 4}
 .pit.sevin .eyes,.pit.sevin .m-flat{display:none}.pit.sevin .eyes-h{display:block}
 .pit.sevin .m-smile{display:block;stroke-width:5}
-.pit.sevin .m-smile{display:block}
 .pit.uzgun{animation:tilt 1s ease-in-out 2}
 .pit.uzgun .m-flat{display:block}
-.overlay{position:fixed;inset:0;background:#1e1b4bcc;display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
-.fcard{background:#fff;border-radius:28px;padding:22px;max-width:440px;width:100%;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.overlay{position:fixed;inset:0;background:#1e1b4bcc;display:flex;align-items:center;justify-content:center;z-index:100;padding:16px;overflow:auto}
+.fcard{background:#fff;border-radius:28px;padding:22px;max-width:440px;width:100%;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25);margin:auto}
 .fcard h2{margin:8px 0;font-size:24px}
 .rozetler{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
 .rozet{flex:1 1 calc(25% - 8px);min-width:76px;border-radius:18px;padding:10px 4px;font-weight:700;font-size:12px;background:#f3f4f6;color:#9ca3af;filter:grayscale(1)}
@@ -274,7 +272,7 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
  .wrap{max-width:1100px;min-height:calc(100vh - 8px);display:flex;flex-direction:column}
  #seo{margin-bottom:28px}
  header{margin-bottom:6px;flex:0 0 auto}
- h1{font-size:24px}.mascot{font-size:34px}.sub{font-size:13px}
+ h1{font-size:24px}.sub{font-size:13px}
  .tabs{margin-bottom:6px;flex:0 0 auto}.tab{min-height:38px;font-size:14px;border-radius:12px}
  .banner{padding:6px 12px;margin-bottom:6px;font-size:14px;flex:0 0 auto}
  #seviyeAlani{display:flex;gap:10px;align-items:center;margin-bottom:6px;flex:0 0 auto}
@@ -297,7 +295,6 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
  .key{min-height:clamp(38px,6vh,50px);font-size:22px;border-radius:12px}
  .log{max-height:clamp(60px,14vh,130px)}
  .lrow{margin:4px 0}.lrow .tile{width:34px;height:40px;font-size:19px}
- .mbox.go{animation:spin .8s ease-in-out}
  #kEbeveyn{position:relative;flex:0 0 auto;display:flex;gap:10px;align-items:center;padding:4px 12px;margin:0}
  #kEbeveyn details{flex:1}#kEbeveyn summary{min-height:30px}#sifirla{margin:0!important;min-height:34px!important;flex:0 0 auto;padding:0 14px}
  #kEbeveyn details[open] .par{max-height:72vh;overflow:auto;position:absolute;bottom:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 6px 0 rgba(0,0,0,.2);z-index:20}
@@ -481,7 +478,7 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
   <button class="big del ust8" id="durakBastan" type="button">🔁 Bu bulmacayı baştan</button>
  </div>
 </div>
-<div id="girisEkrani" class="overlay giris-ekran" role="dialog" aria-modal="true" aria-label="Sihirli Makine">
+<div id="girisEkrani" class="overlay" role="dialog" aria-modal="true" aria-label="Sihirli Makine">
  <div class="fcard giris-kart">
   <div class="giris-ust"><button class="lang" id="girisDil" type="button" aria-label="Dili değiştir (TR | EN)"><span id="gDilTr" class="on">TR</span> | <span id="gDilEn">EN</span></button></div>
   <img class="giris-mia" src="mia_mascot.png" alt="Mia">
@@ -1093,11 +1090,6 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     return lines.join('\n');
   }
 
-  function htmlKacis(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
   function guvenliRenk(c) { return /^#[0-9a-fA-F]{6}$/.test(c) ? c : '#6366f1'; }
   function bosDurum() {
     return { yildiz: {}, cozuldu: {}, harcanan: 0, ses: true, gunluk: { son: '', seri: 0, enIyi: 0, bitenTarih: '' } };
@@ -1137,7 +1129,7 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
       else ses = k.ses;
     }
     var gunluk = { son: '', seri: 0, enIyi: 0, bitenTarih: '' };
-    if (k.gunluk == null) { /* varsayılan */ }
+    if (k.gunluk == null) {}
     else if (typeof k.gunluk !== 'object' || Array.isArray(k.gunluk)) bozuk = true;
     else {
       var g = k.gunluk;
@@ -1165,7 +1157,7 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
     packDone: packDone, nextLevelId: nextLevelId, shareText: shareText,
     dateKey: dateKey, dayBefore: dayBefore, seedOf: seedOf, mulberry: mulberry, dailyPuzzle: dailyPuzzle,
     nextStreak: nextStreak, shownStreak: shownStreak, encodeCustom: encodeCustom, decodeCustom: decodeCustom,
-    htmlKacis: htmlKacis, guvenliRenk: guvenliRenk, bosDurum: bosDurum, kayitTemizle: kayitTemizle, baglantiOku: baglantiOku
+    guvenliRenk: guvenliRenk, bosDurum: bosDurum, kayitTemizle: kayitTemizle, baglantiOku: baglantiOku
   };
 
   if (typeof document === 'undefined') return;
