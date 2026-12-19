@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; manifest-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; media-src 'none'; style-src 'self' 'sha256-nel2RHIs+5XfeIJxptJhjQ6R52JPw/l2SdrWjRHtQdI='; script-src 'self' 'sha256-vk23xXMwRH4Da5RssvjXEn1QolcPdPB4+DjgC2jkBsY=' 'sha256-1ARufMNxhWg/vlEk2rh/C1BC2CuZw8YoO/n1OORslvI='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; manifest-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; media-src 'none'; style-src 'self' 'sha256-neUy5a2bCFsI+D2zSvH0vjbz3o5eJGzLlN/IeeNGg64='; script-src 'self' 'sha256-vk23xXMwRH4Da5RssvjXEn1QolcPdPB4+DjgC2jkBsY=' 'sha256-1ARufMNxhWg/vlEk2rh/C1BC2CuZw8YoO/n1OORslvI='">
 <meta name="theme-color" content="#7c3aed">
 <title>Sihirli Makine — Çocuklar İçin Ücretsiz Matematik ve Örüntü Oyunu</title>
 <meta name="description" content="Mia ile sayıların sırrını bul! 7–12 yaş için ücretsiz, reklamsız ve çevrimdışı çalışan örüntü bulmaca oyunu: 20 seviye, Günün Makinesi ve kendi makineni yap.">
@@ -238,9 +238,9 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 .yukleniyor{height:8px;border-radius:99px;background:#e0e7ff;overflow:hidden;margin:8px 0 12px}
 .yukleniyor span{display:block;height:100%;width:42%;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2));animation:yukari 1s ease-in-out infinite}
 .giris-kart{animation:belirme .4s ease both}
-.giris-pit{width:76px;height:76px;margin:-44px auto 2px;position:relative;z-index:2;background:#fff;border-radius:50%;padding:4px;box-shadow:0 6px 16px rgba(30,27,75,.28);animation:bob 2.2s ease-in-out infinite}
-.hero-strip{width:100%;height:126px;border-radius:18px;overflow:hidden;margin:6px 0 10px;border:2px solid rgba(99,102,241,.32);box-shadow:0 8px 20px rgba(30,27,75,.22)}
-.hero-strip img{width:100%;height:100%;object-fit:cover;display:block}
+.giris-mia{width:118px;height:118px;object-fit:contain;display:block;margin:2px auto 6px;filter:drop-shadow(0 10px 22px rgba(30,27,75,.34));animation:bob 2.2s ease-in-out infinite}
+.durak-mia{width:84px;height:84px;object-fit:contain;display:block;margin:0 auto 6px;filter:drop-shadow(0 8px 18px rgba(30,27,75,.28))}
+.head-mia{width:46px;height:46px;object-fit:contain;display:block;filter:drop-shadow(0 4px 10px rgba(30,27,75,.25))}
 .giris-kart h2{font-size:32px;margin:2px 0 4px}
 .giris-alt{margin:0;font-size:17px;line-height:1.35}
 .giris-ozet{min-height:24px;margin:8px 0 0;font-weight:700}
@@ -311,7 +311,7 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 <body>
 <div class="wrap">
  <header>
-  <div class="mascot" aria-hidden="true">🤖</div>
+  <div class="mascot" aria-hidden="true"><img class="head-mia" src="mia_mascot.png" alt=""></div>
   <div><h1 id="anaBaslik">Sihirli Makine</h1><div class="sub" id="altBaslik">Mia ile sayıların sırrını bul!</div></div>
   <div class="top-r"><div class="pill kombo hide" id="kombo" title="Hızlı çözüm kombosu">⚡ 0</div><div class="pill" id="seri" title="Günlük seri">🔥 0</div><div class="pill" id="toplam">⭐ 0</div><button class="lang" id="dil" type="button" aria-label="Dili değiştir (TR | EN)"><span id="dilTr" class="on">TR</span> | <span id="dilEn">EN</span></button><button class="snd" id="durak" type="button" aria-label="Duraklat">⏸️</button><button class="snd" id="ses" type="button" aria-label="Ses aç kapat" aria-pressed="true">🔊</button></div>
  </header>
@@ -473,8 +473,7 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 </div>
 <div id="duraklat" class="overlay hide" role="dialog" aria-modal="true" aria-label="Duraklatıldı">
  <div class="fcard">
-  <div class="hero-strip"><img src="start_hero.jpg" alt=""></div>
-  <div class="kutlama" aria-hidden="true">⏸️</div>
+  <img class="durak-mia" src="mia_mascot.png" alt="Mia">
   <h2 id="durakBaslik">Duraklatıldı</h2>
   <p class="giris-alt" id="durakAlt">Mia bekliyor. Hazır olunca devam et.</p>
   <button class="big open" id="devam" type="button">▶ Devam</button>
@@ -485,18 +484,7 @@ details{font-size:14px}summary{font-weight:700;cursor:pointer;min-height:36px}
 <div id="girisEkrani" class="overlay giris-ekran" role="dialog" aria-modal="true" aria-label="Sihirli Makine">
  <div class="fcard giris-kart">
   <div class="giris-ust"><button class="lang" id="girisDil" type="button" aria-label="Dili değiştir (TR | EN)"><span id="gDilTr" class="on">TR</span> | <span id="gDilEn">EN</span></button></div>
-  <div class="hero-strip"><img src="start_hero.jpg" alt=""></div>
-  <svg class="pit giris-pit" viewBox="0 0 100 100" aria-hidden="true">
-   <g class="ant"><line x1="50" y1="8" x2="50" y2="24" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="#f472b6"/></g>
-   <rect x="16" y="22" width="68" height="54" rx="18" fill="#e0e7ff" stroke="#6366f1" stroke-width="4"/>
-   <g class="eyes"><circle class="eye" cx="37" cy="46" r="7" fill="#1e1b4b"/><circle class="eye" cx="63" cy="46" r="7" fill="#1e1b4b"/></g>
-   <g class="eyes-h" fill="none" stroke="#1e1b4b" stroke-width="5" stroke-linecap="round"><path d="M29 50 Q37 40 45 50"/><path d="M55 50 Q63 40 71 50"/></g>
-   <circle cx="27" cy="58" r="5" fill="#fbcfe8"/><circle cx="73" cy="58" r="5" fill="#fbcfe8"/>
-   <path class="m-smile" d="M38 60 Q50 72 62 60" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
-   <ellipse class="m-o" cx="50" cy="64" rx="6" ry="7" fill="#1e1b4b"/>
-   <path class="m-flat" d="M40 66 Q50 61 60 66" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
-   <rect x="30" y="78" width="40" height="15" rx="8" fill="#a5b4fc"/>
-  </svg>
+  <img class="giris-mia" src="mia_mascot.png" alt="Mia">
   <h2 id="girisBaslik">Sihirli Makine</h2>
   <p class="giris-alt" id="girisAlt">Mia ile sayıların sırrını bul!</p>
   <div class="yukleniyor" id="yukleniyor" aria-hidden="true"><span></span></div>
